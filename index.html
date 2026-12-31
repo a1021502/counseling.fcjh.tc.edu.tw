@@ -8975,9 +8975,9 @@
         }
         html.theme-night,
         html[data-atmo="night"] {
-            --fip-sky-top: #151E25;
-            --fip-sky-mid: #1D252B;
-            --fip-sky-bot: #27221D;
+            --fip-sky-top: #131B2A;
+            --fip-sky-mid: #1C2536;
+            --fip-sky-bot: #282B36;
             --fip-stage-border: rgba(134, 181, 164, 0.26);
             --fip-line: #2C2119;
             --fip-cheek: #E58686;
@@ -9013,6 +9013,7 @@
             margin: 0 auto clamp(10px, 1.6vw, 16px);
         }
         .fip-mode-btn {
+            position: relative;
             border: 1px solid rgba(91, 132, 118, 0.28);
             background: rgba(255, 253, 249, 0.78);
             color: var(--ink-forest, #2F4A43);
@@ -9181,16 +9182,37 @@
             z-index: 3;
             animation: fipSkyRipple 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+        .fip-sky-ripple::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1.6px solid rgba(242, 198, 130, 0.56);
+            background: radial-gradient(circle, rgba(255, 250, 236, 0.22) 0%, transparent 72%);
+            opacity: 0;
+            pointer-events: none;
+            animation: fipSkyRippleOuter 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+        }
         html.theme-night .fip-sky-ripple,
         html[data-atmo="night"] .fip-sky-ripple {
             border-color: rgba(252, 229, 168, 0.72);
             background: radial-gradient(circle, rgba(252, 230, 180, 0.28) 0%, rgba(252, 230, 180, 0.08) 58%, transparent 74%);
             box-shadow: 0 0 16px rgba(252, 229, 168, 0.38);
         }
+        html.theme-night .fip-sky-ripple::after,
+        html[data-atmo="night"] .fip-sky-ripple::after {
+            border-color: rgba(252, 229, 168, 0.52);
+            background: radial-gradient(circle, rgba(252, 230, 180, 0.16) 0%, transparent 72%);
+        }
         @keyframes fipSkyRipple {
             0% { opacity: 0.92; transform: scale(0.35); }
             55% { opacity: 0.56; transform: scale(2.6); }
             100% { opacity: 0; transform: scale(3.9); }
+        }
+        @keyframes fipSkyRippleOuter {
+            0% { opacity: 0.76; transform: scale(0.5); }
+            60% { opacity: 0.4; transform: scale(1.25); }
+            100% { opacity: 0; transform: scale(1.52); }
         }
         .fip-sky-cloud {
             position: absolute;
@@ -9261,6 +9283,7 @@
             gap: 6px;
         }
         .fip-ctrl-btn {
+            position: relative;
             border: 1px solid rgba(91, 132, 118, 0.28);
             background: rgba(255, 253, 249, 0.72);
             color: var(--ink-forest, #2F4A43);
@@ -9273,6 +9296,12 @@
             backdrop-filter: blur(8px);
             box-shadow: 0 3px 10px rgba(56, 48, 38, 0.07);
             transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+        .fip-mode-btn::after,
+        .fip-ctrl-btn::after {
+            content: '';
+            position: absolute;
+            inset: -6px -4px;
         }
         .fip-ctrl-btn:hover {
             border-color: var(--primary-color, #5B8476);
@@ -9331,6 +9360,7 @@
             transition: transform 0.34s var(--ease-soft-pop, cubic-bezier(0.34, 1.32, 0.64, 1)), filter 0.34s ease;
         }
         .fip-island-visual {
+            position: relative;
             width: 100%;
             display: flex;
             align-items: center;
@@ -9361,13 +9391,27 @@
             font-size: 0.68rem;
             padding: 2px 6px;
             margin-top: 2px;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            background: rgba(255, 253, 249, 0.92);
+        }
+        html.theme-night .fip-stage.is-compact-mobile .fip-label,
+        html[data-atmo="night"] .fip-stage.is-compact-mobile .fip-label {
+            background: rgba(34, 31, 27, 0.92);
+        }
+        .fip-stage.is-compact-mobile .fip-night-moon {
+            right: 12px;
+            top: 44px;
+            width: 44px;
+            height: 44px;
         }
         .fip-stage.is-compact-mobile .fip-sky-header {
             top: 6px;
             max-width: calc(100% - 156px);
         }
         .fip-stage.is-compact-mobile .fip-sky-title {
-            font-size: 0.94rem;
+            font-size: clamp(0.76rem, 3.6vw, 0.92rem);
+            letter-spacing: 0.01em;
             line-height: 1.18;
         }
         .fip-stage.is-compact-mobile .fip-sky-sub {
@@ -9454,6 +9498,9 @@
             color: rgba(47, 74, 67, 0.76);
             text-shadow: 0 1px 8px rgba(255, 253, 249, 0.9);
             white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         html.theme-night .fip-sky-title,
         html[data-atmo="night"] .fip-sky-title {
@@ -11044,7 +11091,9 @@
             justify-content: space-between;
             gap: 8px;
             padding: clamp(8px, 1.8vw, 10px) clamp(12px, 2.4vw, 16px);
-            background: linear-gradient(90deg, var(--fip-accent, #5B8476) 0%, var(--fip-accent-hi, #86B5A4) 100%);
+            background:
+                linear-gradient(90deg, rgba(42, 34, 26, 0.28) 0%, rgba(42, 34, 26, 0.36) 100%),
+                linear-gradient(90deg, var(--fip-accent, #5B8476) 0%, var(--fip-accent-hi, #86B5A4) 100%);
             color: #FFFDF9;
             transition: background 0.42s ease;
         }
@@ -11095,6 +11144,7 @@
             display: none;
         }
         .fip-id-close {
+            position: relative;
             width: 28px;
             height: 28px;
             border-radius: 50%;
@@ -11110,6 +11160,11 @@
             justify-content: center;
             transition: background-color 0.24s ease, transform 0.24s ease;
         }
+        .fip-id-close::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+        }
         .fip-id-close:hover {
             background: rgba(34, 28, 22, 0.36);
             transform: scale(1.06);
@@ -11122,6 +11177,24 @@
             gap: clamp(8px, 2.4vw, 18px);
             padding: clamp(11px, 2.4vw, 16px) clamp(11px, 2.6vw, 18px) 12px;
             align-items: center;
+        }
+        .fip-id-body.is-slide-next {
+            animation: fipIdSlideNext 0.18s cubic-bezier(0.22, 1, 0.36, 1) 1;
+        }
+        .fip-id-body.is-slide-prev {
+            animation: fipIdSlidePrev 0.18s cubic-bezier(0.22, 1, 0.36, 1) 1;
+        }
+        @keyframes fipIdSlideNext {
+            0% { opacity: 0.35; transform: translateX(18px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fipIdSlidePrev {
+            0% { opacity: 0.35; transform: translateX(-18px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        html.fip-reduced-motion .fip-id-body.is-slide-next,
+        html.fip-reduced-motion .fip-id-body.is-slide-prev {
+            animation: none;
         }
         .fip-id-table {
             display: flex;
@@ -11371,6 +11444,21 @@
             align-items: center;
             gap: 6px;
         }
+        .fip-id-progress {
+            font-size: clamp(0.66rem, 1.45vw, 0.74rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--fip-card-muted);
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(91, 132, 118, 0.1);
+            white-space: nowrap;
+        }
+        html.theme-night .fip-id-progress,
+        html[data-atmo="night"] .fip-id-progress {
+            background: rgba(134, 181, 164, 0.16);
+            color: #C4BCB0;
+        }
         .fip-id-btn {
             border: 1.4px solid var(--fip-card-border);
             background: var(--fip-card-bg-a);
@@ -11422,9 +11510,39 @@
             pointer-events: none;
             animation: fipRushPuff 0.42s ease-out infinite;
         }
+        html.theme-night .fip-island.is-rushing .fip-island-visual::after,
+        html[data-atmo="night"] .fip-island.is-rushing .fip-island-visual::after {
+            background: radial-gradient(ellipse at center, rgba(252, 232, 178, 0.56) 0%, rgba(168, 204, 194, 0.24) 55%, rgba(168, 204, 194, 0) 100%);
+            box-shadow: 0 0 10px rgba(252, 229, 168, 0.28);
+        }
         .fip-island.is-arrived .fip-island-body {
             transform-origin: center 80%;
             animation: fipArrivePop 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) 1;
+        }
+        .fip-island.is-arrived .fip-island-visual::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 52%;
+            width: 92%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 236, 178, 0.52) 0%, rgba(242, 198, 130, 0.24) 48%, rgba(242, 198, 130, 0) 74%);
+            box-shadow: 0 0 18px rgba(242, 198, 130, 0.36);
+            transform: translate(-50%, -50%) scale(0.55);
+            pointer-events: none;
+            z-index: -1;
+            animation: fipArriveHalo 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+        }
+        html.theme-night .fip-island.is-arrived .fip-island-visual::before,
+        html[data-atmo="night"] .fip-island.is-arrived .fip-island-visual::before {
+            background: radial-gradient(circle, rgba(255, 238, 186, 0.44) 0%, rgba(245, 203, 110, 0.18) 50%, rgba(245, 203, 110, 0) 74%);
+            box-shadow: 0 0 22px rgba(252, 229, 168, 0.42);
+        }
+        @keyframes fipArriveHalo {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+            32% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.12); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.38); }
         }
         @keyframes fipRushStretch {
             0%, 100% { transform: scaleX(1.07) scaleY(0.92) translateY(2px); }
@@ -12309,7 +12427,11 @@
         html.is-theme-switching .fip-label,
         html.is-theme-switching .fip-ctrl-btn,
         html.is-theme-switching .fip-mode-btn,
+        html.is-theme-switching .fip-sky-title,
+        html.is-theme-switching .fip-sky-sub,
         html.is-theme-switching .fip-id-card,
+        html.is-theme-switching .fip-id-photo-frame,
+        html.is-theme-switching .fip-id-sc,
         html.is-theme-switching footer,
         html.is-theme-switching svg path,
         html.is-theme-switching svg rect,
@@ -13248,7 +13370,35 @@
                 --ico-ink-wood: #6E5236;
                 --ico-ink-cool: #53728A;
                 --ico-ink-muted: #8C867A;
+                --fip-sky-top: #DCEEE8;
+                --fip-sky-mid: #EFF5F0;
+                --fip-sky-bot: #FAF5EA;
                 color-scheme: light;
+            }
+            html.theme-night .fip-stage,
+            html[data-atmo="night"] .fip-stage {
+                --fip-sky-top: #DCEEE8;
+                --fip-sky-mid: #EFF5F0;
+                --fip-sky-bot: #FAF5EA;
+            }
+            html .fip-stage .fip-sky-night,
+            html .fip-stage .fip-night-moon {
+                display: none;
+            }
+            html.theme-night .fip-stage .fip-sky-day,
+            html[data-atmo="night"] .fip-stage .fip-sky-day,
+            .fip-sky-day {
+                opacity: 1;
+            }
+            html.theme-night .fip-stage .fip-sky-title,
+            html[data-atmo="night"] .fip-stage .fip-sky-title {
+                color: #2F4A43;
+                text-shadow: none;
+            }
+            html.theme-night .fip-stage .fip-sky-sub,
+            html[data-atmo="night"] .fip-stage .fip-sky-sub {
+                color: #4A605A;
+                text-shadow: none;
             }
             html.theme-night #page-family .fgc-print-sheet,
             html.theme-night #page-family .fgc-section-box,
@@ -31177,7 +31327,7 @@
                     name: 'SAFE SPACE 心靈充電島', shortName: 'SAFE SPACE', expr: '超大亮眼貓嘴 :3',
                     skill: '線上心靈充電、情緒放鬆陪伴', when: '心累、想放空喘口氣的時候', cta: '登島充電 ↗',
                     url: 'https://a1021502.github.io/take.care.of.yourself/', external: true, action: null,
-                    scale: 1.22, widthFactor: 1.0, aspect: 0.82, speed: 0.24, noFlip: false, imageSrc: '',
+                    scale: 1.22, widthFactor: 1.0, aspect: 0.82, speed: 0.24, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 196 160" width="196" height="160" aria-hidden="true">
                         ${floatingIsland(96, 94, { rx: 50, rockH: 38, face: 'catBigEyes', actFace: 'cozySip', pal: p, blanket: true, bonusNo: '01',
                             handRProp: `
@@ -31211,7 +31361,7 @@
                     name: 'FMTH 心靈樹洞島', shortName: '心靈樹洞', expr: '溫柔閉眼呼氣 O',
                     skill: '專屬線上傾訴平台、秘密樹洞陪伴', when: '心裡有悶話、想找安全角落吐苦水時', cta: '前往樹洞 ↗',
                     url: 'https://a1021502.github.io/mood/index.html', external: true, action: null,
-                    scale: 1.22, widthFactor: 1.0, aspect: 0.83, speed: 0.22, noFlip: false, imageSrc: '',
+                    scale: 1.22, widthFactor: 1.0, aspect: 0.83, speed: 0.22, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 196 162" width="196" height="162" aria-hidden="true">
                         ${floatingIsland(96, 100, { rx: 50, rockH: 36, face: 'cozySleepy', actFace: 'warmWhisper', pal: p, bonusNo: '02',
                             handLProp: `
@@ -31254,7 +31404,7 @@
                     name: '資源百寶箱浮島', shortName: '資源百寶箱', expr: '閃亮大星星眼 ★ ◡ ★',
                     skill: '依身分與議題搜尋全站實用資源', when: '想自己找情緒、人際或生涯攻略時', cta: '前往百寶箱 ↓',
                     url: '', external: false, action: 'scroll-treasure',
-                    scale: 1.22, widthFactor: 1.0, aspect: 0.81, speed: 0.25, noFlip: false, imageSrc: '',
+                    scale: 1.22, widthFactor: 1.0, aspect: 0.81, speed: 0.25, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 202 162" width="202" height="162" aria-hidden="true">
                         ${floatingIsland(98, 98, { rx: 50, rockH: 37, face: 'starEyes', actFace: 'treasureAha', pal: p, bonusNo: '03',
                             handLProp: `
@@ -31295,7 +31445,7 @@
                     name: '首頁領航島', shortName: '首頁領航', expr: '元氣眨眼露齒笑 > ▽ ●',
                     skill: '天空浮島總導覽、快速回到起點', when: '第一次逛官網或想回廣場起點時', cta: '回到頂端 ↑',
                     url: '#home', external: false, action: 'home-greet',
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.83, speed: 0.30, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.83, speed: 0.30, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 184 152" width="184" height="152" aria-hidden="true">
                         ${floatingIsland(92, 96, { rx: 43, rockH: 32, face: 'winkBright', actFace: 'cheerGreet', pal: p, bonusNo: '04',
                             handLProp: `
@@ -31330,7 +31480,7 @@
                     name: '親子成長資源島', shortName: '親子成長中心', expr: '大島 > ◡ < × 小島亮眼笑',
                     skill: '親子對話小抄、聊聊卡與互動實驗室', when: '想好好和孩子聊天或一起玩暖心遊戲時', cta: '前往親子中心 →',
                     url: '#family', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.16, aspect: 0.70, speed: 0.28, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.16, aspect: 0.70, speed: 0.28, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 220 154" width="220" height="154" aria-hidden="true">
                         <g class="fip-prop-bridge">
                             <path d="M100,90 Q120,101 136,96" fill="none" stroke="#C48F59" stroke-width="3.6" stroke-linecap="round"/>
@@ -31379,7 +31529,7 @@
                     name: '看見心世界浮島', shortName: '看見心世界', expr: '愛心眼 ♡ ▽ ♡',
                     skill: '情緒色輪、身體地圖、30 張心理圖鑑', when: '想看懂內心天氣或學會安撫情緒時', cta: '前往看見心世界 →',
                     url: '#mind', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.83, speed: 0.31, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.83, speed: 0.31, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 184 152" width="184" height="152" aria-hidden="true">
                         ${floatingIsland(90, 96, { rx: 43, rockH: 32, face: 'heartEyesJoy', actFace: 'sparkleFocus', pal: p, bonusNo: '06',
                             handLProp: `
@@ -31411,7 +31561,7 @@
                     name: '心衛知識加油島', shortName: '心衛加油站', expr: '熱血打氣 /// 臉',
                     skill: '福導自製心理健康知識影片頻道', when: '想看自製短片認識心理健康與調適時', cta: '前往影音頻道 ↗',
                     url: 'https://www.youtube.com/playlist?list=PLkqAD3KmD8OuUvpt1f9p9xT8z7C11VcIO', external: true, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.33, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.33, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(94, 98, { rx: 43, rockH: 32, face: 'firedGrin', actFace: 'hypedCheer', pal: p, bonusNo: '07',
                             handLProp: `
@@ -31449,7 +31599,7 @@
                     name: '福導電台浮島', shortName: '福導電台', expr: '酷酷半閉 DJ 笑',
                     skill: '福導自製心理健康相關療癒歌曲', when: '想戴上耳機聽心理健康相關歌曲時', cta: '收聽歌曲 ↗',
                     url: 'https://www.youtube.com/playlist?list=PLkqAD3KmD8OuBvUJvLy2_5vx7RzdFVL8m', external: true, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.27, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.27, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(92, 96, { rx: 43, rockH: 32, face: 'smugCool', actFace: 'djGroove', pal: p, bonusNo: '08',
                             handLProp: `
@@ -31494,7 +31644,7 @@
                     name: '支持網絡群島', shortName: '支持網絡', expr: '左大笑 × 中 >▽< × 右眨眼',
                     skill: '校內輔導室、安心專線與在地支持', when: '需要專業求助管道或預約晤談時', cta: '查看支持網絡 →',
                     url: '#resource', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.26, aspect: 0.62, speed: 0.26, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.26, aspect: 0.62, speed: 0.26, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 244 152" width="244" height="152" aria-hidden="true">
                         <path d="M46,56 Q84,34 122,50 Q160,34 198,56" fill="none" stroke="#F0A882" stroke-width="8" opacity="0.34" stroke-linecap="round"/>
                         <path class="fip-prop-net" d="M46,56 Q84,34 122,50 Q160,34 198,56" fill="none" stroke="#E2877A" stroke-width="3" stroke-dasharray="5.5 5" stroke-linecap="round"/>
@@ -31522,7 +31672,7 @@
                     name: '迷思破解 Q&A 雙島', shortName: '迷思破解 Q&A', expr: '左波浪嘴困惑 × 右大亮眼懂了',
                     skill: '破解對輔導室與保密原則的 10 大迷思', when: '好奇輔導室、又有點猶豫不敢來時', cta: '看迷思破解 →',
                     url: '#faq', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.16, aspect: 0.69, speed: 0.29, noFlip: true, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.16, aspect: 0.69, speed: 0.29, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 222 154" width="222" height="154" aria-hidden="true">
                         <path d="M100,96 L120,96" stroke="#EEB875" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
                         <g class="fip-prop-curious">${floatingIsland(66, 96, { rx: 34, rockH: 26, face: 'curiousSquiggle', actFace: 'enlightenedLaugh', faceSc: 0.82, pal: p, showClouds: false, flowers: false })}</g>
@@ -31555,7 +31705,7 @@
                     name: '關於我們團隊浮島', shortName: '關於我們團隊', expr: '下左 >O< × 下右眼鏡 × 上吐舌笑',
                     skill: '認識輔導團隊與所有官方社群作品', when: '想認識幕後輔導老師與全部連結時', cta: '認識我們 →',
                     url: '#about', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.16, aspect: 0.74, speed: 0.25, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.16, aspect: 0.74, speed: 0.25, imageSrc: '',
                     shortcuts: [
                         { label: 'FB 粉專 ↗', url: 'https://www.facebook.com/fcjhguidance', external: true },
                         { label: 'IG 帳號 ↗', url: 'https://www.instagram.com/fcjhguidance/', external: true },
@@ -31587,7 +31737,7 @@
                     name: 'FB 粉絲專頁浮島', shortName: 'FB 粉專', expr: '超大亮眼吐舌頭',
                     skill: '定期心理健康短文、福導活動與資訊', when: '想看心理健康短文與最新福導消息時', cta: '前往 FB ↗',
                     url: 'https://www.facebook.com/fcjhguidance', external: true, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.32, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.32, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(94, 96, { rx: 43, rockH: 32, face: 'hypeTongue', actFace: 'hypedCheer', pal: p, bonusNo: '12',
                             handLProp: `
@@ -31623,7 +31773,7 @@
                     name: 'IG 官方帳號浮島', shortName: 'IG 帳號', expr: '單眼瞄準俏皮吐舌',
                     skill: '定期心理健康短文、福導活動與資訊', when: '習慣滑 IG、看心理短文與活動資訊時', cta: '前往 IG ↗',
                     url: 'https://www.instagram.com/fcjhguidance/', external: true, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.30, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.30, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(94, 96, { rx: 43, rockH: 32, face: 'snapWink', actFace: 'igStarProud', pal: p, bonusNo: '13',
                             handLProp: `
@@ -31666,7 +31816,7 @@
                     name: '主題曲音樂浮島', shortName: '主題曲', expr: '陶醉彎眼哼唱中',
                     skill: '福導專屬療癒主題曲與同步動態歌詞', when: '壓力大、想聽首溫柔的歌歇會ㄦ時', cta: '去聽主題曲 →',
                     url: '#song', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.28, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.28, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(94, 96, { rx: 43, rockH: 32, face: 'singingJoy', actFace: 'musicBliss', pal: p, bonusNo: '14',
                             handRProp: `
@@ -31694,7 +31844,7 @@
                     name: '看看你做的好事星島', shortName: '看看你做的好事', expr: '害羞得意 /// 貓嘴',
                     skill: '校園善意故事與暖心多媒體成果展', when: '想補充正能量、看校園好事紀錄時', cta: '去看好事展 ↗',
                     url: 'https://a1021502.github.io/fuke-good-deeds-multimedia/', external: true, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.83, speed: 0.29, noFlip: true, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.83, speed: 0.29, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 156" width="188" height="156" aria-hidden="true">
                         ${floatingIsland(94, 98, { rx: 43, rockH: 32, face: 'shyProud', actFace: 'superShyProud', pal: p, sash: true, bonusNo: '15',
                             handLProp: `
@@ -31722,7 +31872,7 @@
                     name: '關於「福導」初心島', shortName: '關於「福導」', expr: '溫柔大亮眼暖笑',
                     skill: '福導誕生故事與輔導室陪伴初心', when: '想認識「福導」名字由來與理念時', cta: '看品牌故事 →',
                     url: '#about', external: false, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.26, noFlip: true, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.26, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(94, 96, { rx: 43, rockH: 32, face: 'sereneWarm', actFace: 'warmBloom', pal: p, bonusNo: '16',
                             handLProp: `
@@ -31767,7 +31917,7 @@
                     name: '使用回饋信箋浮島', shortName: '使用回饋', expr: '期待仰望大亮眼',
                     skill: '匿名意見回饋、新主題許願箱', when: '想給網站建議、許願或寫句鼓勵時', cta: '填寫回饋 ↗',
                     url: 'https://forms.gle/67p6KbctGtZBPwSx7', external: true, action: null,
-                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.31, noFlip: false, imageSrc: '',
+                    scale: 1.0, widthFactor: 1.0, aspect: 0.82, speed: 0.31, imageSrc: '',
                     svg: (p) => `<svg viewBox="0 0 188 154" width="188" height="154" aria-hidden="true">
                         ${floatingIsland(92, 96, { rx: 43, rockH: 32, face: 'hopefulUp', actFace: 'wishSparkle', pal: p, bonusNo: '17',
                             handLProp: `
@@ -32097,6 +32247,11 @@
             }
 
             const visitedIslands = loadVisitedIslands();
+            const seenThisSession = new Set();
+            let cachedMetrics = null;
+            let prevBodyOverflow = '';
+            let bodyScrollLocked = false;
+            let idSlideTimer = 0;
 
             function markIslandVisited(no) {
                 if (!no) return;
@@ -32181,8 +32336,16 @@
                     stopLoop();
                     stopIdLivingPortrait();
                     endInteraction(6.0);
+                    if (stageEl) stageEl.style.height = '';
                     nodes.forEach((n) => {
-                        n.el.classList.remove('is-acting', 'is-interacting', 'is-experiencing', 'is-farewell');
+                        if (n.arrivedTimer) {
+                            clearTimeout(n.arrivedTimer);
+                            n.arrivedTimer = 0;
+                        }
+                        n.mode = 'idle';
+                        n.stallSec = 0;
+                        n.actUntil = 0;
+                        n.el.classList.remove('is-acting', 'is-interacting', 'is-experiencing', 'is-farewell', 'is-rushing', 'is-arrived');
                         n.el.style.transform = '';
                         n.el.style.zIndex = '';
                         if (n.visualEl) n.visualEl.style.transform = '';
@@ -32236,13 +32399,18 @@
 
             function fitStageToViewport() {
                 if (!stageEl || reducedMotion || mode !== 'plaza') return;
+                const scrollY = window.scrollY || window.pageYOffset || 0;
+                if (scrollY >= 24 && stageEl.style.height) return;
                 const rect = stageEl.getBoundingClientRect();
                 if (!rect || (rect.width === 0 && rect.height === 0 && rect.top === 0)) return;
                 const top = Math.max(0, rect.top);
+                const isShortLandscape = window.innerHeight <= 460;
                 const isMobile = window.innerWidth <= 640;
-                const targetH = isMobile
-                    ? Math.max(540, Math.min(680, Math.floor(window.innerHeight - top - 8)))
-                    : Math.max(380, Math.min(640, Math.floor(window.innerHeight - top - 10)));
+                const targetH = isShortLandscape
+                    ? Math.max(290, Math.min(440, Math.floor(window.innerHeight - top - 8)))
+                    : (isMobile
+                        ? Math.max(540, Math.min(680, Math.floor(window.innerHeight - top - 8)))
+                        : Math.max(380, Math.min(640, Math.floor(window.innerHeight - top - 10))));
                 stageEl.style.height = targetH + 'px';
                 stageEl.style.setProperty('--fip-stage-h', targetH + 'px');
             }
@@ -32380,7 +32548,9 @@
 
             function layoutSizes(resetPositions) {
                 if (!stageEl || !nodes.length) return;
-                const { stageW, stageH, baseW, isNarrow, padX, padTop, padBot } = getResponsiveMetrics();
+                const metrics = getResponsiveMetrics();
+                cachedMetrics = metrics;
+                const { stageW, stageH, baseW, isNarrow, padX, padTop, padBot } = metrics;
                 if (stageW < 120 || stageH < 120) return;
 
                 stageEl.classList.toggle('is-compact-mobile', isNarrow);
@@ -32458,6 +32628,11 @@
                         n.vx = 0;
                         n.vy = 0;
                         n.mode = 'idle';
+                        n.stallSec = 0;
+                        if (n.arrivedTimer) {
+                            clearTimeout(n.arrivedTimer);
+                            n.arrivedTimer = 0;
+                        }
                         n.el.classList.remove('is-rushing', 'is-arrived');
                         n.interactDir = 0;
                         n.idleSince = -Math.random() * 6;
@@ -32493,26 +32668,50 @@
                         n.tx = n.x;
                         n.ty = n.y;
                     }
-                    if (!reducedMotion) applyNodeTransform(n, 0);
+                    if (!reducedMotion) applyNodeTransform(n, 0, stageH);
                 });
             }
 
             function triggerSoloAction(n, duration = SOLO_ACT_DURATION) {
                 if (!n || reducedMotion) return;
                 if (n.mode === 'interacting') return;
-                n.el.classList.remove('is-acting');
-                void n.el.offsetWidth;
-                n.el.classList.add('is-acting');
                 n.actUntil = elapsed + duration;
                 n.lastActedAt = elapsed;
+                if (n.el.classList.contains('is-acting')) {
+                    n.el.classList.remove('is-acting');
+                    requestAnimationFrame(() => {
+                        if (!reducedMotion && n.mode !== 'interacting' && n.actUntil > elapsed) {
+                            n.el.classList.add('is-acting');
+                        }
+                    });
+                } else {
+                    n.el.classList.add('is-acting');
+                }
             }
 
-            function countMoving() {
-                let c = 0;
-                for (let i = 0; i < nodes.length; i++) {
-                    if (nodes[i].mode === 'strolling' || nodes[i].mode === 'gathering' || nodes[i].mode === 'rushing') c++;
+            function triggerArrivedBounce(n) {
+                if (!n || reducedMotion) return;
+                if (n.arrivedTimer) {
+                    clearTimeout(n.arrivedTimer);
+                    n.arrivedTimer = 0;
                 }
-                return c;
+                const armClear = () => {
+                    n.arrivedTimer = setTimeout(() => {
+                        n.arrivedTimer = 0;
+                        n.el.classList.remove('is-arrived');
+                    }, 700);
+                };
+                if (n.el.classList.contains('is-arrived')) {
+                    n.el.classList.remove('is-arrived');
+                    requestAnimationFrame(() => {
+                        if (reducedMotion || n.mode === 'rushing' || n.mode === 'interacting') return;
+                        n.el.classList.add('is-arrived');
+                        armClear();
+                    });
+                } else {
+                    n.el.classList.add('is-arrived');
+                    armClear();
+                }
             }
 
             function pickStrollTarget(n, stageW, stageH, padX, padTop, padBot) {
@@ -32777,6 +32976,12 @@
                 const cx = interaction.members.reduce((s, m) => s + m.x + m.w * 0.5, 0) / interaction.members.length;
                 const actors = (interaction.scene && interaction.scene.actors) || [];
                 interaction.members.forEach((m) => {
+                    if (m.arrivedTimer) {
+                        clearTimeout(m.arrivedTimer);
+                        m.arrivedTimer = 0;
+                    }
+                    m.stallSec = 0;
+                    m.el.classList.remove('is-rushing', 'is-arrived');
                     m.mode = 'interacting';
                     m.vx = 0;
                     m.vy = 0;
@@ -32953,7 +33158,7 @@
                 }
             }
 
-            function applyNodeTransform(n, bobY) {
+            function applyNodeTransform(n, bobY, stageH) {
                 const tx = n.x.toFixed(1);
                 const ty = (n.y + bobY).toFixed(1);
                 n.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
@@ -32966,8 +33171,8 @@
                 } else if (n.el.classList.contains('is-acting')) {
                     n.el.style.zIndex = '32';
                 } else {
-                    const stageH = Math.max(1, stageEl ? stageEl.clientHeight : 500);
-                    n.el.style.zIndex = String(5 + Math.round(((n.y + n.h) / stageH) * 24));
+                    const h = Math.max(1, typeof stageH === 'number' ? stageH : (cachedMetrics ? cachedMetrics.stageH : 500));
+                    n.el.style.zIndex = String(5 + Math.round(((n.y + n.h) / h) * 24));
                 }
                 if (n.visualEl) {
                     const tilt = n.mode === 'interacting'
@@ -32988,10 +33193,10 @@
                 lastTs = ts;
                 elapsed += dt;
 
-                const { stageW, stageH, speedFactor, padX, padTop, padBot } = getResponsiveMetrics();
-                if (stageW >= 120 && stageH >= 120 && (lastStageW === 0 || Math.abs(stageW - lastStageW) > 60)) {
+                if (!cachedMetrics || lastStageW === 0) {
                     layoutSizes(lastStageW === 0);
                 }
+                const { stageW, stageH, speedFactor, padX, padTop, padBot } = cachedMetrics || getResponsiveMetrics();
                 const maxX = Math.max(padX + 10, stageW - padX);
                 const maxY = Math.max(padTop + 10, stageH - padBot);
 
@@ -33124,6 +33329,8 @@
                 const damp = Math.pow(0.06, dt);
                 for (let i = 0; i < nodes.length; i++) {
                     const n = nodes[i];
+                    n._prevX = n.x;
+                    n._prevY = n.y;
                     if (n.hovered) continue;
 
                     if (n.mode === 'strolling' || n.mode === 'gathering' || n.mode === 'rushing') {
@@ -33132,11 +33339,9 @@
                         const dist = Math.hypot(dx, dy);
                         if (n.mode === 'rushing' && (dist < 14 || elapsed >= n.rushTimeout)) {
                             n.mode = 'idle';
+                            n.stallSec = 0;
                             n.el.classList.remove('is-rushing');
-                            n.el.classList.remove('is-arrived');
-                            void n.el.offsetWidth;
-                            n.el.classList.add('is-arrived');
-                            setTimeout(() => n.el.classList.remove('is-arrived'), 700);
+                            triggerArrivedBounce(n);
                             n.idleSince = elapsed;
                             n.restUntil = elapsed + 2.6 + Math.random() * 2.4;
                             n.vx *= 0.16;
@@ -33177,16 +33382,38 @@
                 // 每幀硬性防重疊修正（涵蓋 strolling / gathering / interacting / idle）
                 resolveHardCollisions(4, padX, padTop, padBot, stageW, stageH);
 
+                // 小跑步卡頓偵測：若因碰撞連續 0.6s 實質位移極微，提早收尾避免原地抖動
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    if (n.mode !== 'rushing' || n.hovered) continue;
+                    const moved = Math.hypot(n.x - n._prevX, n.y - n._prevY);
+                    if (moved < 18 * dt) {
+                        n.stallSec = (n.stallSec || 0) + dt;
+                        if (n.stallSec >= 0.6) {
+                            n.mode = 'idle';
+                            n.stallSec = 0;
+                            n.el.classList.remove('is-rushing');
+                            triggerArrivedBounce(n);
+                            n.idleSince = elapsed;
+                            n.restUntil = elapsed + 2.6 + Math.random() * 2.4;
+                            n.vx *= 0.16;
+                            n.vy *= 0.16;
+                        }
+                    } else {
+                        n.stallSec = Math.max(0, (n.stallSec || 0) - dt * 1.5);
+                    }
+                }
+
                 for (let i = 0; i < nodes.length; i++) {
                     const n = nodes[i];
                     if (n.hovered) {
-                        applyNodeTransform(n, 0);
+                        applyNodeTransform(n, 0, stageH);
                         continue;
                     }
                     const bobY = n.mode === 'rushing'
-                        ? -Math.abs(Math.sin(elapsed * 11.5 + n.phase)) * 7.5
+                        ? -Math.abs(Math.sin(elapsed * 7.48 + n.phase)) * 7.5
                         : Math.sin(elapsed * (n.mode === 'interacting' ? 2.2 : (n.mode === 'idle' ? 1.45 : 1.8)) + n.phase) * (n.mode === 'interacting' ? 2.4 : (n.mode === 'idle' ? 3.4 : 2.8));
-                    applyNodeTransform(n, bobY);
+                    applyNodeTransform(n, bobY, stageH);
                 }
 
                 // 7. 同步更新互動群組連線光弧與實物道具特效層
@@ -33290,6 +33517,7 @@
                                 <button type="button" class="fip-id-btn" id="fip-id-prev">← 上一座</button>
                                 <button type="button" class="fip-id-btn" id="fip-id-next">下一座 →</button>
                             </div>
+                            <span class="fip-id-progress" id="fip-id-progress">已探索 0 / 17</span>
                             <div class="fip-id-actions">
                                 <button type="button" class="fip-id-btn" id="fip-id-cancel">先逛逛</button>
                                 <button type="button" class="fip-id-go" id="fip-id-go">立即登島 →</button>
@@ -33312,10 +33540,12 @@
                 });
                 el.querySelector('#fip-id-close').addEventListener('click', () => { foley('water'); closeIdCard(true); });
                 el.querySelector('#fip-id-cancel').addEventListener('click', () => { foley('water'); closeIdCard(true); });
-                el.querySelector('#fip-id-prev').addEventListener('click', () => { foley('page'); renderIdCard(activeIdx - 1); });
-                el.querySelector('#fip-id-next').addEventListener('click', () => { foley('page'); renderIdCard(activeIdx + 1); });
+                el.querySelector('#fip-id-prev').addEventListener('click', () => { foley('page'); renderIdCard(activeIdx - 1, -1); });
+                el.querySelector('#fip-id-next').addEventListener('click', () => { foley('page'); renderIdCard(activeIdx + 1, 1); });
                 el.querySelector('#fip-id-go').addEventListener('click', () => {
-                    executeTarget(PLAZA_ISLANDS[activeIdx]);
+                    const cur = PLAZA_ISLANDS[activeIdx];
+                    if (cur) markIslandVisited(cur.no);
+                    executeTarget(cur);
                 });
 
                 const cardEl = el.querySelector('.fip-id-card');
@@ -33333,7 +33563,8 @@
                         const dy = e.changedTouches[0].clientY - touchStartY;
                         if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
                             foley('page');
-                            renderIdCard(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+                            const dir = dx < 0 ? 1 : -1;
+                            renderIdCard(activeIdx + dir, dir);
                         }
                     }, { passive: true });
                 }
@@ -33347,11 +33578,11 @@
                     } else if (e.key === 'ArrowLeft') {
                         e.preventDefault();
                         foley('page');
-                        renderIdCard(activeIdx - 1);
+                        renderIdCard(activeIdx - 1, -1);
                     } else if (e.key === 'ArrowRight') {
                         e.preventDefault();
                         foley('page');
-                        renderIdCard(activeIdx + 1);
+                        renderIdCard(activeIdx + 1, 1);
                     }
                 });
 
@@ -33395,7 +33626,7 @@
                 idLivingTimer = setTimeout(triggerCycle, 400);
             }
 
-            function renderIdCard(idx) {
+            function renderIdCard(idx, slideDir = 0) {
                 activeIdx = (idx + PLAZA_ISLANDS.length) % PLAZA_ISLANDS.length;
                 const c = PLAZA_ISLANDS[activeIdx];
                 const el = buildIdModal();
@@ -33408,6 +33639,10 @@
                 const visitedEl = el.querySelector('#fip-id-visited');
                 if (visitedEl) {
                     visitedEl.hidden = !visitedIslands.has(String(c.no));
+                }
+                const progressEl = el.querySelector('#fip-id-progress');
+                if (progressEl) {
+                    progressEl.textContent = `已探索 ${visitedIslands.size} / ${PLAZA_ISLANDS.length}`;
                 }
                 el.querySelector('#fip-id-title').textContent = c.name;
                 const tierEl = el.querySelector('#fip-id-tier');
@@ -33434,12 +33669,35 @@
                         btn.type = 'button';
                         btn.className = 'fip-id-sc';
                         btn.textContent = sc.label;
-                        btn.addEventListener('click', () => executeTarget(sc));
+                        btn.addEventListener('click', () => {
+                            markIslandVisited(c.no);
+                            executeTarget(sc);
+                        });
                         scWrap.appendChild(btn);
                     });
                 } else {
                     scWrap.style.display = 'none';
                     scWrap.innerHTML = '';
+                }
+
+                const bodyEl = el.querySelector('.fip-id-body');
+                if (bodyEl) {
+                    if (idSlideTimer) {
+                        clearTimeout(idSlideTimer);
+                        idSlideTimer = 0;
+                    }
+                    bodyEl.classList.remove('is-slide-next', 'is-slide-prev');
+                    if (slideDir !== 0 && !reducedMotion) {
+                        const cls = slideDir > 0 ? 'is-slide-next' : 'is-slide-prev';
+                        requestAnimationFrame(() => {
+                            if (!modalOpen || reducedMotion) return;
+                            bodyEl.classList.add(cls);
+                            idSlideTimer = setTimeout(() => {
+                                idSlideTimer = 0;
+                                bodyEl.classList.remove('is-slide-next', 'is-slide-prev');
+                            }, 220);
+                        });
+                    }
                 }
 
                 if (modalOpen) startIdLivingPortrait();
@@ -33448,10 +33706,20 @@
             function openIdCard(idx, triggerEl) {
                 prevFocus = triggerEl || document.activeElement;
                 const safeIdx = (idx + PLAZA_ISLANDS.length) % PLAZA_ISLANDS.length;
-                markIslandVisited(PLAZA_ISLANDS[safeIdx].no);
+                const islandNo = String(PLAZA_ISLANDS[safeIdx].no);
+                if (seenThisSession.has(islandNo)) {
+                    markIslandVisited(islandNo);
+                } else {
+                    seenThisSession.add(islandNo);
+                }
                 const el = buildIdModal();
                 modalOpen = true;
-                renderIdCard(safeIdx);
+                if (!bodyScrollLocked && document.body) {
+                    prevBodyOverflow = document.body.style.overflow;
+                    document.body.style.overflow = 'hidden';
+                    bodyScrollLocked = true;
+                }
+                renderIdCard(safeIdx, 0);
                 el.classList.add('is-open');
                 el.setAttribute('aria-hidden', 'false');
                 stopLoop();
@@ -33465,6 +33733,14 @@
                 if (!backdropEl) return;
                 modalOpen = false;
                 stopIdLivingPortrait();
+                if (idSlideTimer) {
+                    clearTimeout(idSlideTimer);
+                    idSlideTimer = 0;
+                }
+                if (bodyScrollLocked && document.body) {
+                    document.body.style.overflow = prevBodyOverflow;
+                    bodyScrollLocked = false;
+                }
                 backdropEl.classList.remove('is-open');
                 backdropEl.setAttribute('aria-hidden', 'true');
                 syncLoop();
@@ -33492,15 +33768,10 @@
                             <stop offset="100%" stop-color="var(--fip-beam-color, rgba(255, 246, 214, 0.34))" stop-opacity="0"/>
                         </linearGradient>
                         <linearGradient id="fipNightWash" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#0D1626"/>
-                            <stop offset="54%" stop-color="#17243A"/>
-                            <stop offset="100%" stop-color="#252938"/>
+                            <stop offset="0%" stop-color="var(--fip-sky-top, #131B2A)"/>
+                            <stop offset="54%" stop-color="var(--fip-sky-mid, #1C2536)"/>
+                            <stop offset="100%" stop-color="var(--fip-sky-bot, #282B36)"/>
                         </linearGradient>
-                        <radialGradient id="fipMoonHalo" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0%" stop-color="#FFE9B5" stop-opacity="0.72"/>
-                            <stop offset="42%" stop-color="#E8C988" stop-opacity="0.28"/>
-                            <stop offset="100%" stop-color="#E8C988" stop-opacity="0"/>
-                        </radialGradient>
                         <linearGradient id="fipNebulaGrad" x1="0" y1="0.2" x2="1" y2="0.8">
                             <stop offset="0%" stop-color="#6B83B8" stop-opacity="0"/>
                             <stop offset="35%" stop-color="#7B93C4" stop-opacity="0.24"/>
@@ -33731,6 +34002,9 @@
                         idleSince: 0,
                         restUntil: 1.5,
                         strollTimeout: 0,
+                        rushTimeout: 0,
+                        arrivedTimer: 0,
+                        stallSec: 0,
                         actUntil: 0,
                         lastActedAt: -99,
                         hovered: false,
@@ -33741,6 +34015,15 @@
                         if (e.pointerType === 'mouse') {
                             node.hovered = true;
                             btn.style.zIndex = '35';
+                            if (node.mode === 'rushing') {
+                                node.mode = 'idle';
+                                node.stallSec = 0;
+                                node.el.classList.remove('is-rushing');
+                                node.vx *= 0.2;
+                                node.vy *= 0.2;
+                                node.idleSince = elapsed;
+                                node.restUntil = elapsed + 2.0 + Math.random() * 1.8;
+                            }
                             if (node.mode === 'idle' && !node.el.classList.contains('is-acting')) {
                                 triggerSoloAction(node, SOLO_ACT_DURATION);
                             }
@@ -33765,7 +34048,7 @@
                 stage.appendChild(fxLayer);
                 fxLayerEl = fxLayer;
 
-                // 點擊天空空白處：產生雲圈漣漪並輕喚附近 1～2 座浮島漫步靠近
+                // 點擊天空空白處：產生雲圈漣漪並呼喚最近 3 座浮島小跑步過來
                 stage.addEventListener('click', (e) => {
                     if (reducedMotion || modalOpen || mode !== 'plaza') return;
                     const target = e.target;
@@ -33784,18 +34067,21 @@
                     const removeRipple = () => {
                         if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
                     };
-                    ripple.addEventListener('animationend', removeRipple, { once: true });
-                    setTimeout(removeRipple, 1100);
+                    setTimeout(removeRipple, 1180);
                     stage.appendChild(ripple);
                     foley('water');
 
                     const callCount = 3;
-                    const { stageW, stageH, padX, padTop, padBot } = getResponsiveMetrics();
+                    const { stageW, stageH, padX, padTop, padBot } = cachedMetrics || getResponsiveMetrics();
                     const maxXBase = stageW - padX;
                     const maxYBase = stageH - padBot;
+                    const insetX = Math.min(Math.max(0, (maxXBase - padX) * 0.22), 72);
+                    const insetY = Math.min(Math.max(0, (maxYBase - padTop) * 0.22), 56);
+                    const safeClickX = Math.max(padX + insetX, Math.min(maxXBase - insetX, clickX));
+                    const safeClickY = Math.max(padTop + insetY, Math.min(maxYBase - insetY, clickY));
 
                     const nearby = nodes
-                        .filter((n) => n.mode !== 'interacting' && !n.hovered)
+                        .filter((n) => n.mode !== 'interacting' && n.mode !== 'gathering' && !n.hovered)
                         .map((n) => ({
                             node: n,
                             dist: Math.hypot((n.x + n.w * 0.5) - clickX, (n.y + n.h * 0.5) - clickY)
@@ -33807,14 +34093,54 @@
                         const angle = nearby.length === 1
                             ? Math.random() * Math.PI * 2
                             : ((i / nearby.length) * Math.PI * 2 - 0.55);
-                        const offsetR = nearby.length === 1 ? 16 : Math.max(38, node.halfW * 0.92);
-                        const rawTx = clickX + Math.cos(angle) * offsetR - node.w * 0.5;
-                        const rawTy = clickY + Math.sin(angle) * offsetR * 0.68 - node.h * 0.5;
+                        const offsetR = nearby.length === 1 ? 20 : Math.max(54, node.halfW * 1.45);
+                        const rawTx = safeClickX + Math.cos(angle) * offsetR - node.w * 0.5;
+                        const rawTy = safeClickY + Math.sin(angle) * offsetR * 0.72 - node.h * 0.5;
                         node.tx = Math.max(padX, Math.min(Math.max(padX, maxXBase - node.w), rawTx));
                         node.ty = Math.max(padTop, Math.min(Math.max(padTop, maxYBase - node.h), rawTy));
+                    });
+
+                    // 目標點兩兩分離，避免角落點擊時 3 座目標重疊
+                    for (let iter = 0; iter < 6; iter++) {
+                        for (let aIdx = 0; aIdx < nearby.length; aIdx++) {
+                            for (let bIdx = aIdx + 1; bIdx < nearby.length; bIdx++) {
+                                const a = nearby[aIdx].node;
+                                const b = nearby[bIdx].node;
+                                const acx = a.tx + a.w * 0.5;
+                                const acy = a.ty + a.h * 0.5;
+                                const bcx = b.tx + b.w * 0.5;
+                                const bcy = b.ty + b.h * 0.5;
+                                const dx = acx - bcx;
+                                const dy = acy - bcy;
+                                const needX = a.halfW + b.halfW + 10;
+                                const needY = a.halfH + b.halfH + 8;
+                                const ox = needX - Math.abs(dx);
+                                const oy = needY - Math.abs(dy);
+                                if (ox > 0 && oy > 0) {
+                                    if (ox < oy) {
+                                        const sx = dx >= 0 ? 1 : -1;
+                                        a.tx = Math.max(padX, Math.min(Math.max(padX, maxXBase - a.w), a.tx + sx * ox * 0.52));
+                                        b.tx = Math.max(padX, Math.min(Math.max(padX, maxXBase - b.w), b.tx - sx * ox * 0.52));
+                                    } else {
+                                        const sy = dy >= 0 ? 1 : -1;
+                                        a.ty = Math.max(padTop, Math.min(Math.max(padTop, maxYBase - a.h), a.ty + sy * oy * 0.52));
+                                        b.ty = Math.max(padTop, Math.min(Math.max(padTop, maxYBase - b.h), b.ty - sy * oy * 0.52));
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    nearby.forEach(({ node }) => {
+                        if (node.arrivedTimer) {
+                            clearTimeout(node.arrivedTimer);
+                            node.arrivedTimer = 0;
+                        }
                         node.mode = 'rushing';
                         node.rushTimeout = elapsed + 5.8;
-                        node.el.classList.remove('is-arrived');
+                        node.stallSec = 0;
+                        node.actUntil = 0;
+                        node.el.classList.remove('is-acting', 'is-arrived');
                         node.el.classList.add('is-rushing');
                     });
                 });
@@ -33851,7 +34177,7 @@
                 document.querySelectorAll('.fip-mode-btn[data-fip-mode]').forEach((b) => {
                     const active = b.getAttribute('data-fip-mode') === targetMode;
                     b.classList.toggle('is-active', active);
-                    b.setAttribute('aria-selected', String(active));
+                    b.setAttribute('aria-pressed', String(active));
                 });
 
                 if (targetMode === 'plaza') {
