@@ -9124,13 +9124,73 @@
             50% { transform: scale(1.18); opacity: 0.96; }
         }
 
-        /* 柔和飄雲與微光星點背景層 */
+        /* 柔和飄雲、清晰夜月與微光星點背景層 */
         .fip-sky-decor {
             position: absolute;
             inset: 0;
             pointer-events: none;
             overflow: hidden;
             z-index: 2;
+        }
+        .fip-night-moon {
+            position: absolute;
+            right: clamp(18px, 9%, 108px);
+            top: clamp(56px, 13%, 88px);
+            width: clamp(52px, 6.8vw, 78px);
+            height: clamp(52px, 6.8vw, 78px);
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.92);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            filter: drop-shadow(0 0 12px rgba(252, 229, 168, 0.56)) drop-shadow(0 0 26px rgba(235, 192, 126, 0.34));
+        }
+        .fip-night-moon svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        html.theme-night .fip-night-moon,
+        html[data-atmo="night"] .fip-night-moon {
+            opacity: 1;
+            transform: scale(1);
+            animation: fipMoonGlow 5.8s ease-in-out infinite;
+        }
+        @keyframes fipMoonGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 12px rgba(252, 229, 168, 0.54)) drop-shadow(0 0 24px rgba(235, 192, 126, 0.32));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 16px rgba(255, 236, 182, 0.78)) drop-shadow(0 0 34px rgba(235, 192, 126, 0.48));
+                transform: scale(1.035);
+            }
+        }
+        .fip-sky-ripple {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 34px;
+            height: 34px;
+            margin: -17px 0 0 -17px;
+            border-radius: 50%;
+            border: 2px solid rgba(242, 198, 130, 0.78);
+            background: radial-gradient(circle, rgba(255, 251, 240, 0.48) 0%, rgba(255, 248, 232, 0.14) 58%, transparent 74%);
+            box-shadow: 0 0 14px rgba(242, 198, 130, 0.34);
+            pointer-events: none;
+            z-index: 3;
+            animation: fipSkyRipple 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        html.theme-night .fip-sky-ripple,
+        html[data-atmo="night"] .fip-sky-ripple {
+            border-color: rgba(252, 229, 168, 0.72);
+            background: radial-gradient(circle, rgba(252, 230, 180, 0.28) 0%, rgba(252, 230, 180, 0.08) 58%, transparent 74%);
+            box-shadow: 0 0 16px rgba(252, 229, 168, 0.38);
+        }
+        @keyframes fipSkyRipple {
+            0% { opacity: 0.92; transform: scale(0.35); }
+            55% { opacity: 0.56; transform: scale(2.6); }
+            100% { opacity: 0; transform: scale(3.9); }
         }
         .fip-sky-cloud {
             position: absolute;
@@ -9290,6 +9350,30 @@
             transform: scale(1.1) translateY(-4px);
             filter: drop-shadow(0 10px 20px rgba(238, 184, 117, 0.56)) drop-shadow(0 3px 8px rgba(91, 132, 118, 0.28));
         }
+        html.theme-night .fip-island-visual,
+        html[data-atmo="night"] .fip-island-visual {
+            filter: drop-shadow(0 0 7px rgba(242, 232, 212, 0.28));
+        }
+        .fip-stage.is-compact-mobile .fip-island {
+            padding: 3px;
+        }
+        .fip-stage.is-compact-mobile .fip-label {
+            font-size: 0.68rem;
+            padding: 2px 6px;
+            margin-top: 2px;
+        }
+        .fip-stage.is-compact-mobile .fip-sky-header {
+            top: 6px;
+            max-width: calc(100% - 156px);
+        }
+        .fip-stage.is-compact-mobile .fip-sky-title {
+            font-size: 0.94rem;
+            line-height: 1.18;
+        }
+        .fip-stage.is-compact-mobile .fip-sky-sub {
+            font-size: 0.62rem;
+            line-height: 1.18;
+        }
         .fip-island.is-hero .fip-label {
             background: rgba(255, 249, 236, 0.88);
             border-color: rgba(238, 184, 117, 0.56);
@@ -9389,6 +9473,7 @@
             padding: 76px clamp(10px, 2vw, 20px) 82px;
         }
         html.fip-reduced-motion .fip-sky-backdrop *,
+        html.fip-reduced-motion .fip-night-moon,
         html.fip-reduced-motion .fip-sky-cloud,
         html.fip-reduced-motion .fip-sky-star,
         html.fip-reduced-motion .fip-island *,
@@ -9397,6 +9482,7 @@
             animation: none;
         }
         html.fip-reduced-motion .fip-interact-arcs,
+        html.fip-reduced-motion .fip-sky-ripple,
         html.fip-reduced-motion .fip-fx-layer {
             display: none;
         }
@@ -9420,6 +9506,7 @@
            島際無文字默劇特效層、可愛伸縮小手與 17 島三段式大動作連招
            ========================================================= */
         .fip-stage.is-paused .fip-sky-backdrop *,
+        .fip-stage.is-paused .fip-night-moon,
         .fip-stage.is-paused .fip-sky-cloud,
         .fip-stage.is-paused .fip-sky-star,
         .fip-stage.is-paused .fip-arc-line,
@@ -9706,12 +9793,6 @@
             transform-origin: center;
             opacity: 0;
             transform: scale(0.2);
-        }
-        .fip-bonus-prop.fip-bonus-l {
-            translate: -19px -18px;
-        }
-        .fip-bonus-prop.fip-bonus-r {
-            translate: 19px -18px;
         }
         .fip-actor.is-acting .fip-bonus-prop {
             animation: fipBonusPop 5.2s cubic-bezier(0.34, 1.4, 0.64, 1) 1;
@@ -10999,6 +11080,20 @@
             background: rgba(255, 253, 249, 0.24);
             white-space: nowrap;
         }
+        .fip-id-visited {
+            font-size: clamp(0.64rem, 1.45vw, 0.72rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 240, 198, 0.28);
+            border: 1px solid rgba(255, 236, 182, 0.58);
+            color: #FFF6DC;
+            white-space: nowrap;
+        }
+        .fip-id-visited[hidden] {
+            display: none;
+        }
         .fip-id-close {
             width: 28px;
             height: 28px;
@@ -11306,6 +11401,44 @@
         .fip-id-go:hover {
             transform: translateY(-1px);
             box-shadow: 0 8px 18px rgba(63, 108, 95, 0.34);
+        }
+
+        /* 點擊天空呼喚：浮島小跑步趕過來與開心抵達的彈性動畫 */
+        .fip-island.is-rushing .fip-island-body {
+            transform-origin: center 78%;
+            animation: fipRushStretch 0.42s ease-in-out infinite;
+            filter: drop-shadow(0 6px 14px rgba(217, 169, 108, 0.34));
+        }
+        .fip-island.is-rushing .fip-island-visual::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 8%;
+            width: 72%;
+            height: 16px;
+            border-radius: 999px;
+            background: radial-gradient(ellipse at center, rgba(255, 248, 232, 0.78) 0%, rgba(235, 200, 146, 0.32) 55%, rgba(235, 200, 146, 0) 100%);
+            transform: translate(-50%, 0) scale(0.7);
+            pointer-events: none;
+            animation: fipRushPuff 0.42s ease-out infinite;
+        }
+        .fip-island.is-arrived .fip-island-body {
+            transform-origin: center 80%;
+            animation: fipArrivePop 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) 1;
+        }
+        @keyframes fipRushStretch {
+            0%, 100% { transform: scaleX(1.07) scaleY(0.92) translateY(2px); }
+            50% { transform: scaleX(0.94) scaleY(1.09) translateY(-5px); }
+        }
+        @keyframes fipRushPuff {
+            0% { opacity: 0.82; transform: translate(-50%, 2px) scaleX(0.72) scaleY(0.8); }
+            100% { opacity: 0; transform: translate(-50%, 9px) scaleX(1.42) scaleY(1.15); }
+        }
+        @keyframes fipArrivePop {
+            0% { transform: scaleX(1.14) scaleY(0.86) translateY(3px); }
+            45% { transform: scaleX(0.93) scaleY(1.1) translateY(-6px); }
+            75% { transform: scaleX(1.04) scaleY(0.97) translateY(1px); }
+            100% { transform: scaleX(1) scaleY(1) translateY(0); }
         }
         /* =========================================================
            04. 響應式斷點、無障礙與列印 (Responsive, A11y & Print)
@@ -12172,6 +12305,11 @@
         html.is-theme-switching .s3-studio-panel,
         html.is-theme-switching #site-immersive-portal,
         html.is-theme-switching #site-quick-search .sqs-dialog,
+        html.is-theme-switching .fip-stage,
+        html.is-theme-switching .fip-label,
+        html.is-theme-switching .fip-ctrl-btn,
+        html.is-theme-switching .fip-mode-btn,
+        html.is-theme-switching .fip-id-card,
         html.is-theme-switching footer,
         html.is-theme-switching svg path,
         html.is-theme-switching svg rect,
@@ -13306,6 +13444,11 @@
                 display: none !important;
             }
             body::after { display: none; }
+            #fip-id-backdrop,
+            .fip-stage .fip-ctrl-bar,
+            .fip-stage .fip-mode-corner {
+                display: none;
+            }
             body { background: #fff !important; color: #000 !important; }
             #page-family .fgc-wrap { max-width: 100%; padding: 0; }
             #page-family .fgc-section-box, #page-family .fgc-print-sheet {
@@ -30703,9 +30846,16 @@
            ========================================================= */
         window.SiteIslandPlaza = (() => {
             const STORAGE_KEY = 'fudaoguide.homeMode.v1';
+            const VISITED_STORAGE_KEY = 'fudaoguide.visitedIslands.v1';
             const L = 'var(--fip-line, #3E2E22)';
             const CK = 'var(--fip-cheek, #F28C8C)';
             const CL = 'var(--fip-cloud, rgba(255, 253, 249, 0.92))';
+
+            function createSvgEl(tag) {
+                return typeof document.createElementNS === 'function'
+                    ? document.createElementNS('http://www.w3.org/2000/svg', tag)
+                    : document.createElement(tag);
+            }
 
             const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -30956,8 +31106,8 @@
 
                 const hs = Math.max(0.68, Math.min(1.08, rx / 45));
                 const bonusNoCls = bonusNo ? ` fip-bonus-${bonusNo}` : '';
-                const bonusLSvg = handLProp ? `<g class="fip-bonus-prop${bonusNoCls} fip-bonus-l" transform="translate(-19,-18)">${handLProp}</g>` : '';
-                const bonusRSvg = handRProp ? `<g class="fip-bonus-prop${bonusNoCls} fip-bonus-r" transform="translate(19,-18)">${handRProp}</g>` : '';
+                const bonusLSvg = handLProp ? `<g transform="translate(-19, -18)"><g class="fip-bonus-prop${bonusNoCls} fip-bonus-l">${handLProp}</g></g>` : '';
+                const bonusRSvg = handRProp ? `<g transform="translate(19, -18)"><g class="fip-bonus-prop${bonusNoCls} fip-bonus-r">${handRProp}</g></g>` : '';
                 const handsSvg = showHands ? `
                     <g class="fip-hands">
                         <g class="fip-hand-l" transform="translate(${(cx - rx * 0.84).toFixed(1)},${(cy + 6).toFixed(1)}) scale(${hs.toFixed(2)})">
@@ -31729,7 +31879,6 @@
                 }
             ];
 
-            const MAX_MOVING = 5;
             const MAX_SOLO_ACTING = 2;
             const SOLO_ACT_DURATION = 5.2;
 
@@ -31918,9 +32067,9 @@
             let lastStageW = 0;
             let lastStageH = 0;
             let stageResizeObs = null;
-            const PAD_X = 10;
-            const PAD_TOP = 76;
-            const PAD_BOT = 82;
+            let layoutSyncRafId = 0;
+            let layoutSyncNeedsReset = false;
+            let interactArcPool = [];
 
             let homePageEl = null;
             let mountEl = null;
@@ -31930,6 +32079,33 @@
             let fxLayerEl = null;
             let backdropEl = null;
             let nodes = [];
+
+            function loadVisitedIslands() {
+                try {
+                    const raw = localStorage.getItem(VISITED_STORAGE_KEY);
+                    if (!raw) return new Set();
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return new Set(parsed.map(String));
+                } catch (_) {}
+                return new Set();
+            }
+
+            function saveVisitedIslands(set) {
+                try {
+                    localStorage.setItem(VISITED_STORAGE_KEY, JSON.stringify(Array.from(set)));
+                } catch (_) {}
+            }
+
+            const visitedIslands = loadVisitedIslands();
+
+            function markIslandVisited(no) {
+                if (!no) return;
+                const key = String(no);
+                if (!visitedIslands.has(key)) {
+                    visitedIslands.add(key);
+                    saveVisitedIslands(visitedIslands);
+                }
+            }
 
             let nextStrollAt = 0.8;
             let nextSoloActAt = 1.8;
@@ -31964,7 +32140,12 @@
             function clearInteractionOverlay() {
                 if (interactArcsEl) {
                     interactArcsEl.classList.remove('is-visible');
-                    interactArcsEl.innerHTML = '';
+                }
+                for (let i = 0; i < interactArcPool.length; i++) {
+                    const seg = interactArcPool[i];
+                    if (seg.glowEl) seg.glowEl.style.display = 'none';
+                    if (seg.lineEl) seg.lineEl.style.display = 'none';
+                    if (seg.starPosEl) seg.starPosEl.style.display = 'none';
                 }
                 if (fxLayerEl) {
                     fxLayerEl.innerHTML = '';
@@ -32043,12 +32224,25 @@
             }
 
             /* --- 響應式首屏高度自適應與嚴格零重疊碰撞系統 --- */
+            function getStagePads(stageW, stageH) {
+                if (stageW <= 560 || window.innerWidth <= 640) {
+                    return { padX: 8, padTop: 56, padBot: 54 };
+                }
+                if (stageH < 480) {
+                    return { padX: 12, padTop: 64, padBot: 68 };
+                }
+                return { padX: 12, padTop: 76, padBot: 82 };
+            }
+
             function fitStageToViewport() {
                 if (!stageEl || reducedMotion || mode !== 'plaza') return;
                 const rect = stageEl.getBoundingClientRect();
                 if (!rect || (rect.width === 0 && rect.height === 0 && rect.top === 0)) return;
                 const top = Math.max(0, rect.top);
-                const targetH = Math.max(380, Math.min(640, Math.floor(window.innerHeight - top - 10)));
+                const isMobile = window.innerWidth <= 640;
+                const targetH = isMobile
+                    ? Math.max(540, Math.min(680, Math.floor(window.innerHeight - top - 8)))
+                    : Math.max(380, Math.min(640, Math.floor(window.innerHeight - top - 10)));
                 stageEl.style.height = targetH + 'px';
                 stageEl.style.setProperty('--fip-stage-h', targetH + 'px');
             }
@@ -32056,36 +32250,56 @@
             function getResponsiveMetrics() {
                 const isMobile = window.innerWidth <= 640;
                 const stageW = stageEl ? stageEl.clientWidth : Math.min(window.innerWidth - 32, 1100);
-                const stageH = stageEl ? stageEl.clientHeight : (isMobile ? 480 : 540);
+                const stageH = stageEl ? stageEl.clientHeight : (isMobile ? 560 : 540);
                 const isNarrow = isMobile || stageW <= 560;
                 const isTablet = !isNarrow && (window.innerWidth <= 960 || stageW <= 860);
-                const usableW = Math.max(180, stageW - PAD_X * 2);
-                const usableH = Math.max(180, stageH - PAD_TOP - PAD_BOT);
+                const { padX, padTop, padBot } = getStagePads(stageW, stageH);
+                const usableW = Math.max(180, stageW - padX * 2);
+                const usableH = Math.max(180, stageH - padTop - padBot);
                 const stageArea = Math.max(1, stageW * stageH);
                 const baseScale = Math.max(0.44, Math.min(1.04, Math.sqrt(stageArea / 560000)));
-                const idealBase = Math.max(42, Math.min(100, Math.round(98 * baseScale)));
+                const minBase = isNarrow ? 54 : 30;
+                const idealBase = isNarrow
+                    ? Math.max(60, Math.min(72, Math.round(68 * Math.max(0.88, Math.min(1.06, stageW / 390)))))
+                    : Math.max(42, Math.min(100, Math.round(98 * baseScale)));
                 // 依實際廣場安全區面積上限自動微調 baseW，納入島名標籤高度與上下安全緩衝，確保 17 座島 100% 零重疊
                 let baseW = idealBase;
-                const targetArea = usableW * usableH * (isNarrow ? 0.68 : 0.64);
-                while (baseW > 30) {
+                const targetArea = usableW * usableH * (isNarrow ? 0.84 : 0.64);
+                while (baseW > minBase) {
                     let sumArea = 0;
                     for (let i = 0; i < PLAZA_ISLANDS.length; i++) {
                         const it = PLAZA_ISLANDS[i];
                         const bw = Math.round(baseW * it.scale * (it.widthFactor || 1));
-                        const totalW = bw + 12;
-                        const totalH = Math.round(bw * (it.aspect || 0.82) + 36);
-                        sumArea += (totalW + 16) * (totalH + 44);
+                        if (isNarrow) {
+                            const totalW = bw + 6;
+                            const totalH = Math.round(bw * (it.aspect || 0.82) + 26);
+                            sumArea += (totalW + 6) * (totalH + 12);
+                        } else {
+                            const totalW = bw + 12;
+                            const totalH = Math.round(bw * (it.aspect || 0.82) + 36);
+                            sumArea += (totalW + 16) * (totalH + 44);
+                        }
                     }
                     if (sumArea <= targetArea) break;
                     baseW -= 2;
                 }
                 const speedFactor = isNarrow ? 0.56 : (isTablet ? 0.8 : 1.0);
-                return { stageW, stageH, baseW, baseScale, speedFactor, isMobile: isNarrow };
+                return { stageW, stageH, baseW, baseScale, speedFactor, isMobile: isNarrow, isNarrow, padX, padTop, padBot };
             }
 
-            function computeHalfExtents(n, bodyW) {
+            function computeHalfExtents(n, bodyW, isNarrow) {
                 const aspect = n.data.aspect || 0.82;
-                const labelH = n.labelEl && n.labelEl.offsetHeight ? Math.ceil(n.labelEl.offsetHeight) : 22;
+                const labelH = n.labelEl && n.labelEl.offsetHeight ? Math.ceil(n.labelEl.offsetHeight) : (isNarrow ? 18 : 22);
+                if (isNarrow) {
+                    const totalW = bodyW + 6;
+                    const totalH = Math.round(bodyW * aspect + 6 + labelH);
+                    n.w = totalW;
+                    n.h = totalH;
+                    n.halfW = totalW * 0.5 + 3;
+                    n.halfH = totalH * 0.5 + 6;
+                    n.r = Math.max(n.halfW, n.halfH);
+                    return;
+                }
                 const totalW = bodyW + 12;
                 const totalH = Math.round(bodyW * aspect + 14 + labelH);
                 n.w = totalW;
@@ -32147,44 +32361,80 @@
                 }
             }
 
+            function buildBalancedRowCounts(total, maxCols) {
+                if (total <= 0) return [];
+                const rows = Math.ceil(total / Math.max(1, maxCols));
+                const base = Math.floor(total / rows);
+                const extra = total % rows;
+                const counts = new Array(rows).fill(base);
+                // 錯落分配多出的數量（優先置中／交錯行），避免尾行孤島與角落大片留白
+                if (rows === 5 && total === 17) return [3, 4, 3, 4, 3];
+                if (rows === 4 && total === 17) return [4, 5, 4, 4];
+                if (rows === 3 && total === 17) return [6, 5, 6];
+                for (let k = 0; k < extra; k++) {
+                    const idx = k % 2 === 0 ? Math.floor(k / 2) : rows - 1 - Math.floor(k / 2);
+                    counts[idx]++;
+                }
+                return counts;
+            }
+
             function layoutSizes(resetPositions) {
                 if (!stageEl || !nodes.length) return;
-                const { stageW, stageH, baseW } = getResponsiveMetrics();
+                const { stageW, stageH, baseW, isNarrow, padX, padTop, padBot } = getResponsiveMetrics();
                 if (stageW < 120 || stageH < 120) return;
 
+                stageEl.classList.toggle('is-compact-mobile', isNarrow);
                 const cols = stageW <= 560 ? 4 : (stageW <= 860 ? 5 : 6);
-                const rows = Math.ceil(nodes.length / cols);
-                const padX = PAD_X;
-                const padTop = PAD_TOP;
-                const padBot = PAD_BOT;
+                const rowCounts = buildBalancedRowCounts(nodes.length, cols);
+                const rows = rowCounts.length;
                 const usableW = Math.max(160, stageW - padX * 2);
                 const usableH = Math.max(180, stageH - padTop - padBot);
-                const cellW = usableW / cols;
                 const cellH = usableH / rows;
+
+                // 預先計算每座島在均勻錯落列中的 (row, colInRow, colsInRow)
+                const slotMap = [];
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < rowCounts[r]; c++) {
+                        slotMap.push({ row: r, col: c, count: rowCounts[r] });
+                    }
+                }
 
                 const prevStageW = lastStageW;
                 const prevStageH = lastStageH;
-                const widthChangedSignificantly = !resetPositions && prevStageW > 0 && Math.abs(stageW - prevStageW) > 60;
+                const sizeChangedSignificantly = !resetPositions && prevStageW > 0 && (
+                    Math.abs(stageW - prevStageW) > 60 || Math.abs(stageH - prevStageH) > 40
+                );
                 let shouldGridReset = resetPositions || prevStageW === 0;
 
-                // 若剛從隱藏／窄視窗展開導致所有島偏在單側，或寬度劇變，等比展開鋪滿 100% 天空寬度
+                // 若剛從隱藏／窄視窗或高度變化展開導致浮島集中單側或上方留白，等比鋪滿 100% 天空寬與高
                 let oldSpanX = 1;
                 let oldSpanY = 1;
+                let oldPadX = padX;
+                let oldPadTop = padTop;
                 let rescaling = false;
-                if (widthChangedSignificantly) {
+                if (sizeChangedSignificantly) {
                     let minX = Infinity;
                     let maxX = -Infinity;
+                    let minY = Infinity;
+                    let maxY = -Infinity;
                     for (let i = 0; i < nodes.length; i++) {
                         const cx = nodes[i].x + nodes[i].w * 0.5;
+                        const cy = nodes[i].y + nodes[i].h * 0.5;
                         if (cx < minX) minX = cx;
                         if (cx > maxX) maxX = cx;
+                        if (cy < minY) minY = cy;
+                        if (cy > maxY) maxY = cy;
                     }
-                    const oldUsableW = Math.max(1, prevStageW - padX * 2);
-                    if (prevStageW < 280 || (maxX - minX) < oldUsableW * 0.42) {
+                    const oldPads = getStagePads(prevStageW, prevStageH);
+                    oldPadX = oldPads.padX;
+                    oldPadTop = oldPads.padTop;
+                    const oldUsableW = Math.max(1, prevStageW - oldPadX * 2);
+                    const oldUsableH = Math.max(1, prevStageH - oldPadTop - oldPads.padBot);
+                    if (prevStageW < 280 || (maxX - minX) < oldUsableW * 0.42 || (maxY - minY) < oldUsableH * 0.42) {
                         shouldGridReset = true;
                     } else {
                         oldSpanX = oldUsableW;
-                        oldSpanY = Math.max(1, prevStageH - padTop - padBot);
+                        oldSpanY = oldUsableH;
                         rescaling = true;
                     }
                 }
@@ -32195,35 +32445,36 @@
                     const wf = n.data.widthFactor || 1.0;
                     const bodyW = Math.round(baseW * n.data.scale * wf);
                     n.bodyEl.style.setProperty('--fip-w', bodyW + 'px');
-                    computeHalfExtents(n, bodyW);
+                    computeHalfExtents(n, bodyW, isNarrow);
 
                     if (shouldGridReset) {
-                        const col = i % cols;
-                        const row = Math.floor(i / cols);
-                        const jx = (Math.random() - 0.5) * cellW * 0.28;
-                        const jy = (Math.random() - 0.5) * cellH * 0.22;
-                        n.x = padX + col * cellW + (cellW - n.w) * 0.5 + jx;
-                        n.y = padTop + row * cellH + (cellH - n.h) * 0.5 + jy;
+                        const slot = slotMap[i] || { row: Math.floor(i / cols), col: i % cols, count: cols };
+                        const rowCellW = usableW / Math.max(1, slot.count);
+                        const jx = (Math.random() - 0.5) * rowCellW * (isNarrow ? 0.16 : 0.26);
+                        const jy = (Math.random() - 0.5) * cellH * (isNarrow ? 0.16 : 0.22);
+                        n.x = padX + slot.col * rowCellW + (rowCellW - n.w) * 0.5 + jx;
+                        n.y = padTop + slot.row * cellH + (cellH - n.h) * 0.5 + jy;
                         clampNodeToStage(n, padX, padTop, padBot, stageW, stageH);
                         n.vx = 0;
                         n.vy = 0;
                         n.mode = 'idle';
+                        n.el.classList.remove('is-rushing', 'is-arrived');
                         n.interactDir = 0;
                         n.idleSince = -Math.random() * 6;
                         n.restUntil = 0.8 + Math.random() * 2.8;
                     } else if (rescaling) {
                         const oldCX = n.x + prevW * 0.5;
                         const oldCY = n.y + prevH * 0.5;
-                        const ratioX = Math.max(0, Math.min(1, (oldCX - padX) / oldSpanX));
-                        const ratioY = Math.max(0, Math.min(1, (oldCY - padTop) / oldSpanY));
+                        const ratioX = Math.max(0, Math.min(1, (oldCX - oldPadX) / oldSpanX));
+                        const ratioY = Math.max(0, Math.min(1, (oldCY - oldPadTop) / oldSpanY));
                         n.x = padX + ratioX * usableW - n.w * 0.5;
                         n.y = padTop + ratioY * usableH - n.h * 0.5;
                         clampNodeToStage(n, padX, padTop, padBot, stageW, stageH);
 
                         const oldTCX = n.tx + prevW * 0.5;
                         const oldTCY = n.ty + prevH * 0.5;
-                        const ratioTX = Math.max(0, Math.min(1, (oldTCX - padX) / oldSpanX));
-                        const ratioTY = Math.max(0, Math.min(1, (oldTCY - padTop) / oldSpanY));
+                        const ratioTX = Math.max(0, Math.min(1, (oldTCX - oldPadX) / oldSpanX));
+                        const ratioTY = Math.max(0, Math.min(1, (oldTCY - oldPadTop) / oldSpanY));
                         n.tx = Math.max(padX, Math.min(Math.max(padX, stageW - n.w - padX), padX + ratioTX * usableW - n.w * 0.5));
                         n.ty = Math.max(padTop, Math.min(Math.max(padTop, stageH - n.h - padBot), padTop + ratioTY * usableH - n.h * 0.5));
                     } else {
@@ -32259,39 +32510,50 @@
             function countMoving() {
                 let c = 0;
                 for (let i = 0; i < nodes.length; i++) {
-                    if (nodes[i].mode === 'strolling' || nodes[i].mode === 'gathering') c++;
+                    if (nodes[i].mode === 'strolling' || nodes[i].mode === 'gathering' || nodes[i].mode === 'rushing') c++;
                 }
                 return c;
             }
 
             function pickStrollTarget(n, stageW, stageH, padX, padTop, padBot) {
+                if (typeof padX !== 'number' || typeof padTop !== 'number' || typeof padBot !== 'number') {
+                    const pads = getStagePads(stageW, stageH);
+                    padX = pads.padX;
+                    padTop = pads.padTop;
+                    padBot = pads.padBot;
+                }
                 const maxX = Math.max(padX, stageW - n.w - padX);
                 const maxY = Math.max(padTop, stageH - n.h - padBot);
                 const spanX = Math.max(1, maxX - padX);
                 const spanY = Math.max(1, maxY - padTop);
                 const midX = stageW * 0.5;
+                const midY = padTop + (stageH - padTop - padBot) * 0.5;
 
-                // 統計左右兩半邊目前分布密度，優先引導至較空曠的半邊
+                // 同時統計左右與上下分布密度，避免手機直式下方或桌機側邊出現大片留白
                 let leftCount = 0;
                 let rightCount = 0;
+                let topCount = 0;
+                let botCount = 0;
                 for (let j = 0; j < nodes.length; j++) {
                     const o = nodes[j];
                     if (o === n) continue;
                     if (o.x + o.w * 0.5 < midX) leftCount++;
                     else rightCount++;
+                    if (o.y + o.h * 0.5 < midY) topCount++;
+                    else botCount++;
                 }
                 const imbalance = rightCount - leftCount; // >0 代表左邊較空，<0 代表右邊較空
+                const imbalanceY = botCount - topCount;   // >0 代表上方較空，<0 代表下方較空
 
                 let bestX = n.x;
                 let bestY = n.y;
                 let bestScore = -Infinity;
 
-                // 在全寬安全區均勻採樣 14 個候選點，優先挑選最近鄰居距離最大且平衡左右密度的空曠區
+                // 在全幅安全區均勻採樣 14 個候選點，優先挑選最近鄰居距離最大且平衡左右與上下密度的空曠區
                 for (let k = 0; k < 14; k++) {
                     let cx;
                     let cy;
                     if (k < 10) {
-                        // 全寬均勻抽樣（前幾點略向較空半邊探索，確保左右永不失衡）
                         if (k < 4 && imbalance !== 0) {
                             const halfSpan = spanX * 0.52;
                             cx = imbalance > 0
@@ -32300,7 +32562,14 @@
                         } else {
                             cx = padX + Math.random() * spanX;
                         }
-                        cy = padTop + Math.random() * spanY;
+                        if (k < 4 && imbalanceY !== 0) {
+                            const halfSpanY = spanY * 0.52;
+                            cy = imbalanceY > 0
+                                ? padTop + Math.random() * halfSpanY
+                                : maxY - Math.random() * halfSpanY;
+                        } else {
+                            cy = padTop + Math.random() * spanY;
+                        }
                     } else {
                         // 中短程自然漫步候選點
                         const ang = Math.random() * Math.PI * 2;
@@ -32329,10 +32598,12 @@
                         nearest = Math.min(nearest, igDist * 0.85);
                     }
 
-                    // 較空半邊加分 + 避免原地踏步
+                    // 較空半邊加分（水平與垂直雙向平衡）+ 避免原地踏步
                     let sideBonus = 0;
-                    if (imbalance > 0 && candCenterX < midX) sideBonus = Math.min(48, imbalance * 14);
-                    else if (imbalance < 0 && candCenterX >= midX) sideBonus = Math.min(48, -imbalance * 14);
+                    if (imbalance > 0 && candCenterX < midX) sideBonus += Math.min(48, imbalance * 14);
+                    else if (imbalance < 0 && candCenterX >= midX) sideBonus += Math.min(48, -imbalance * 14);
+                    if (imbalanceY > 0 && candCenterY < midY) sideBonus += Math.min(48, imbalanceY * 14);
+                    else if (imbalanceY < 0 && candCenterY >= midY) sideBonus += Math.min(48, -imbalanceY * 14);
                     const moveDist = Math.hypot(cx - n.x, cy - n.y);
                     const stayPenalty = moveDist < 42 ? 32 : 0;
                     const score = nearest + sideBonus - stayPenalty;
@@ -32348,6 +32619,12 @@
 
             function startInteractionScene(stageW, stageH, padX, padTop, padBot) {
                 if (!nodes.length || interaction.phase !== 'cooldown') return;
+                if (typeof padX !== 'number' || typeof padTop !== 'number' || typeof padBot !== 'number') {
+                    const pads = getStagePads(stageW, stageH);
+                    padX = pads.padX;
+                    padTop = pads.padTop;
+                    padBot = pads.padBot;
+                }
                 const candidates = [];
                 for (let i = 0; i < INTERACTION_SCENES.length; i++) {
                     if (i === interaction.sceneIdx && INTERACTION_SCENES.length > 1) continue;
@@ -32363,30 +32640,6 @@
                 }
                 const picked = candidates[Math.floor(Math.random() * candidates.length)];
                 const members = picked.members;
-
-                // 嚴格確保同時移動（strolling + gathering）絕不超過 MAX_MOVING (5)
-                const alreadyMovingMembers = members.filter((m) => m.mode === 'strolling' || m.mode === 'gathering').length;
-                const newlyMovingNeeded = members.length - alreadyMovingMembers;
-                const otherMoving = countMoving() - alreadyMovingMembers;
-                if (otherMoving + members.length > MAX_MOVING) {
-                    let toSettle = (otherMoving + members.length) - MAX_MOVING;
-                    const strollers = nodes
-                        .filter((n) => n.mode === 'strolling' && !members.includes(n))
-                        .sort((a, b) => Math.hypot(a.tx - a.x, a.ty - a.y) - Math.hypot(b.tx - b.x, b.ty - b.y));
-                    for (let i = 0; i < strollers.length && toSettle > 0; i++) {
-                        const s = strollers[i];
-                        s.mode = 'idle';
-                        s.vx *= 0.25;
-                        s.vy *= 0.25;
-                        s.idleSince = elapsed;
-                        s.restUntil = elapsed + 2.8 + Math.random() * 2.0;
-                        toSettle--;
-                    }
-                }
-                if (countMoving() + newlyMovingNeeded > MAX_MOVING) {
-                    interaction.cooldownUntil = elapsed + 1.4;
-                    return;
-                }
 
                 // 挑選最空曠的廣場聚會點，並依各島實際 halfW / halfH 計算嚴格零重疊間距
                 const maxHalfW = Math.max(...members.map((m) => m.halfW));
@@ -32454,6 +32707,7 @@
                 members.forEach((m, i) => {
                     m.el.classList.remove('is-acting', 'is-interacting', 'is-experiencing', 'is-farewell');
                     m.actUntil = 0;
+                    m.el.classList.remove('is-rushing', 'is-arrived');
                     m.mode = 'gathering';
                     m.tx = Math.max(padX, Math.min(stageW - m.w - padX, bestCX + offsets[i].dx - m.w * 0.5));
                     m.ty = Math.max(padTop + 18, Math.min(stageH - m.h - padBot, bestCY + offsets[i].dy - m.h * 0.5));
@@ -32583,29 +32837,66 @@
                 });
             }
 
+            function ensureArcPool(count) {
+                if (!interactArcsEl) return;
+                while (interactArcPool.length < count) {
+                    const idx = interactArcPool.length;
+                    const glowEl = createSvgEl('path');
+                    glowEl.setAttribute('class', 'fip-arc-glow');
+                    glowEl.style.display = 'none';
+                    const lineEl = createSvgEl('path');
+                    lineEl.setAttribute('class', 'fip-arc-line');
+                    lineEl.style.display = 'none';
+                    const starPosEl = createSvgEl('g');
+                    starPosEl.style.display = 'none';
+                    const starEl = createSvgEl('g');
+                    starEl.setAttribute('class', 'fip-arc-star');
+                    starEl.style.animationDelay = (idx * 0.45).toFixed(2) + 's';
+                    const starPathEl = createSvgEl('path');
+                    starPathEl.setAttribute('d', 'M0,-5.5 L1.5,-1.5 L5.5,0 L1.5,1.5 L0,5.5 L-1.5,1.5 L-5.5,0 L-1.5,-1.5 Z');
+                    starEl.appendChild(starPathEl);
+                    starPosEl.appendChild(starEl);
+                    interactArcsEl.appendChild(glowEl);
+                    interactArcsEl.appendChild(lineEl);
+                    interactArcsEl.appendChild(starPosEl);
+                    interactArcPool.push({ glowEl, lineEl, starPosEl, starEl });
+                }
+            }
+
             function renderInteractionOverlay() {
                 const activeTheater = interaction.phase === 'offering' || interaction.phase === 'experiencing' || interaction.phase === 'farewell';
                 if (!activeTheater || interaction.members.length < 2) return;
 
-                // 1. 柔和連線光弧
+                // 1. 柔和連線光弧（複用既有 SVG 節點，僅更新 d 與 transform 屬性）
                 if (interactArcsEl) {
                     const pts = interaction.members.map((m) => ({
                         cx: m.x + m.w * 0.5,
                         cy: m.y + m.h * 0.44
                     }));
-                    let svgParts = '';
-                    for (let i = 0; i < pts.length - 1; i++) {
-                        const a = pts[i];
-                        const b = pts[i + 1];
-                        const mx = (a.cx + b.cx) * 0.5;
-                        const my = Math.min(a.cy, b.cy) - 24;
-                        const d = `M${a.cx.toFixed(1)},${a.cy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b.cx.toFixed(1)},${b.cy.toFixed(1)}`;
-                        svgParts += `<path class="fip-arc-glow" d="${d}"/><path class="fip-arc-line" d="${d}"/>`;
-                        const sx = (0.25 * a.cx + 0.5 * mx + 0.25 * b.cx).toFixed(1);
-                        const sy = (0.25 * a.cy + 0.5 * my + 0.25 * b.cy).toFixed(1);
-                        svgParts += `<path class="fip-arc-star" transform="translate(${sx},${sy})" style="animation-delay:${(i * 0.45).toFixed(2)}s" d="M0,-5.5 L1.5,-1.5 L5.5,0 L1.5,1.5 L0,5.5 L-1.5,1.5 L-5.5,0 L-1.5,-1.5 Z"/>`;
+                    const segCount = Math.max(0, pts.length - 1);
+                    ensureArcPool(segCount);
+                    for (let i = 0; i < interactArcPool.length; i++) {
+                        const seg = interactArcPool[i];
+                        if (i < segCount) {
+                            const a = pts[i];
+                            const b = pts[i + 1];
+                            const mx = (a.cx + b.cx) * 0.5;
+                            const my = Math.min(a.cy, b.cy) - 24;
+                            const d = `M${a.cx.toFixed(1)},${a.cy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b.cx.toFixed(1)},${b.cy.toFixed(1)}`;
+                            const sx = (0.25 * a.cx + 0.5 * mx + 0.25 * b.cx).toFixed(1);
+                            const sy = (0.25 * a.cy + 0.5 * my + 0.25 * b.cy).toFixed(1);
+                            seg.glowEl.setAttribute('d', d);
+                            seg.lineEl.setAttribute('d', d);
+                            seg.starPosEl.setAttribute('transform', `translate(${sx},${sy})`);
+                            seg.glowEl.style.display = '';
+                            seg.lineEl.style.display = '';
+                            seg.starPosEl.style.display = '';
+                        } else {
+                            seg.glowEl.style.display = 'none';
+                            seg.lineEl.style.display = 'none';
+                            seg.starPosEl.style.display = 'none';
+                        }
                     }
-                    interactArcsEl.innerHTML = svgParts;
                     interactArcsEl.classList.toggle('is-visible', interaction.phase !== 'farewell');
                 }
 
@@ -32668,6 +32959,8 @@
                 n.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
                 if (n.hovered) {
                     n.el.style.zIndex = '35';
+                } else if (n.mode === 'rushing') {
+                    n.el.style.zIndex = '33';
                 } else if (n.mode === 'interacting') {
                     n.el.style.zIndex = '31';
                 } else if (n.el.classList.contains('is-acting')) {
@@ -32679,7 +32972,9 @@
                 if (n.visualEl) {
                     const tilt = n.mode === 'interacting'
                         ? n.interactDir * 3.2
-                        : Math.max(-4.5, Math.min(4.5, n.vx * 0.22));
+                        : (n.mode === 'rushing'
+                            ? Math.max(-12, Math.min(12, n.vx * 0.14))
+                            : Math.max(-4.5, Math.min(4.5, n.vx * 0.22)));
                     n.visualEl.style.transform = `rotate(${tilt.toFixed(2)}deg)`;
                 }
             }
@@ -32693,13 +32988,10 @@
                 lastTs = ts;
                 elapsed += dt;
 
-                const { stageW, stageH, speedFactor } = getResponsiveMetrics();
+                const { stageW, stageH, speedFactor, padX, padTop, padBot } = getResponsiveMetrics();
                 if (stageW >= 120 && stageH >= 120 && (lastStageW === 0 || Math.abs(stageW - lastStageW) > 60)) {
                     layoutSizes(lastStageW === 0);
                 }
-                const padX = PAD_X;
-                const padTop = PAD_TOP;
-                const padBot = PAD_BOT;
                 const maxX = Math.max(padX + 10, stageW - padX);
                 const maxY = Math.max(padTop + 10, stageH - padBot);
 
@@ -32729,23 +33021,19 @@
                     endInteraction();
                 }
 
-                // 2. 輪流散步調度器：同時移動（strolling + gathering）嚴格 <= 5
+                // 2. 輪流散步調度器（不再受 5 座硬上限限制，維持輕柔漫步節奏）
                 if (elapsed >= nextStrollAt) {
                     nextStrollAt = elapsed + 0.85 + Math.random() * 0.9;
-                    const movingNow = countMoving();
-                    const quotaCap = interaction.phase === 'gathering' ? MAX_MOVING : Math.min(MAX_MOVING, 4);
-                    if (movingNow < quotaCap) {
-                        const ready = nodes
-                            .filter((n) => n.mode === 'idle' && !n.hovered && !n.el.classList.contains('is-acting') && elapsed >= n.restUntil)
-                            .sort((a, b) => a.idleSince - b.idleSince);
-                        if (ready.length) {
-                            const chosen = ready[0];
-                            const target = pickStrollTarget(chosen, stageW, stageH, padX, padTop, padBot);
-                            chosen.mode = 'strolling';
-                            chosen.tx = target.tx;
-                            chosen.ty = target.ty;
-                            chosen.strollTimeout = elapsed + 10.5;
-                        }
+                    const ready = nodes
+                        .filter((n) => n.mode === 'idle' && !n.hovered && !n.el.classList.contains('is-acting') && elapsed >= n.restUntil)
+                        .sort((a, b) => a.idleSince - b.idleSince);
+                    if (ready.length) {
+                        const chosen = ready[0];
+                        const target = pickStrollTarget(chosen, stageW, stageH, padX, padTop, padBot);
+                        chosen.mode = 'strolling';
+                        chosen.tx = target.tx;
+                        chosen.ty = target.ty;
+                        chosen.strollTimeout = elapsed + 10.5;
                     }
                 }
 
@@ -32800,12 +33088,12 @@
                 // 5. 輕微引導排斥力（讓移動中的島主動繞行）
                 for (let i = 0; i < nodes.length; i++) {
                     const a = nodes[i];
-                    const aMoving = a.mode === 'strolling' || a.mode === 'gathering';
+                    const aMoving = a.mode === 'strolling' || a.mode === 'gathering' || a.mode === 'rushing';
                     const acx = a.x + a.w * 0.5;
                     const acy = a.y + a.h * 0.5;
                     for (let j = i + 1; j < nodes.length; j++) {
                         const b = nodes[j];
-                        const bMoving = b.mode === 'strolling' || b.mode === 'gathering';
+                        const bMoving = b.mode === 'strolling' || b.mode === 'gathering' || b.mode === 'rushing';
                         if (!aMoving && !bMoving) continue;
                         const bcx = b.x + b.w * 0.5;
                         const bcy = b.y + b.h * 0.5;
@@ -32832,30 +33120,47 @@
 
                 // 6. 依模式更新位置，並在每幀位移後執行嚴格硬性防重疊修正
                 const steerBlend = 1 - Math.exp(-3.4 * dt);
+                const rushSteerBlend = 1 - Math.exp(-7.8 * dt);
                 const damp = Math.pow(0.06, dt);
                 for (let i = 0; i < nodes.length; i++) {
                     const n = nodes[i];
                     if (n.hovered) continue;
 
-                    if (n.mode === 'strolling' || n.mode === 'gathering') {
+                    if (n.mode === 'strolling' || n.mode === 'gathering' || n.mode === 'rushing') {
                         const dx = n.tx - n.x;
                         const dy = n.ty - n.y;
                         const dist = Math.hypot(dx, dy);
-                        if (n.mode === 'strolling' && (dist < 10 || elapsed >= n.strollTimeout)) {
+                        if (n.mode === 'rushing' && (dist < 14 || elapsed >= n.rushTimeout)) {
+                            n.mode = 'idle';
+                            n.el.classList.remove('is-rushing');
+                            n.el.classList.remove('is-arrived');
+                            void n.el.offsetWidth;
+                            n.el.classList.add('is-arrived');
+                            setTimeout(() => n.el.classList.remove('is-arrived'), 700);
+                            n.idleSince = elapsed;
+                            n.restUntil = elapsed + 2.6 + Math.random() * 2.4;
+                            n.vx *= 0.16;
+                            n.vy *= 0.16;
+                        } else if (n.mode === 'strolling' && (dist < 10 || elapsed >= n.strollTimeout)) {
                             n.mode = 'idle';
                             n.idleSince = elapsed;
                             n.restUntil = elapsed + 3.2 + Math.random() * 3.6;
                             n.vx *= 0.25;
                             n.vy *= 0.25;
                         } else if (dist > 0.5) {
-                            const baseSpd = n.mode === 'gathering'
-                                ? (32 + 18 * n.data.speed) * speedFactor
-                                : (18 + 14 * n.data.speed) * speedFactor;
-                            const slow = Math.min(1, Math.max(0.28, dist / 46));
+                            const baseSpd = n.mode === 'rushing'
+                                ? (82 + 36 * n.data.speed) * Math.max(0.78, speedFactor)
+                                : (n.mode === 'gathering'
+                                    ? (36 + 20 * n.data.speed) * speedFactor
+                                    : (22 + 16 * n.data.speed) * speedFactor);
+                            const slow = n.mode === 'rushing'
+                                ? Math.min(1, Math.max(0.42, dist / 36))
+                                : Math.min(1, Math.max(0.28, dist / 46));
+                            const blend = n.mode === 'rushing' ? rushSteerBlend : steerBlend;
                             const wantVx = (dx / dist) * baseSpd * slow;
                             const wantVy = (dy / dist) * baseSpd * slow;
-                            n.vx += (wantVx - n.vx) * steerBlend;
-                            n.vy += (wantVy - n.vy) * steerBlend;
+                            n.vx += (wantVx - n.vx) * blend;
+                            n.vy += (wantVy - n.vy) * blend;
                             n.x += n.vx * dt;
                             n.y += n.vy * dt;
                         }
@@ -32878,9 +33183,9 @@
                         applyNodeTransform(n, 0);
                         continue;
                     }
-                    const bobAmp = n.mode === 'interacting' ? 2.4 : (n.mode === 'idle' ? 3.4 : 2.8);
-                    const bobFreq = n.mode === 'interacting' ? 2.2 : (n.mode === 'idle' ? 1.45 : 1.8);
-                    const bobY = Math.sin(elapsed * bobFreq + n.phase) * bobAmp;
+                    const bobY = n.mode === 'rushing'
+                        ? -Math.abs(Math.sin(elapsed * 11.5 + n.phase)) * 7.5
+                        : Math.sin(elapsed * (n.mode === 'interacting' ? 2.2 : (n.mode === 'idle' ? 1.45 : 1.8)) + n.phase) * (n.mode === 'interacting' ? 2.4 : (n.mode === 'idle' ? 3.4 : 2.8));
                     applyNodeTransform(n, bobY);
                 }
 
@@ -32942,6 +33247,7 @@
                                 <span class="fip-id-banner-sub">福科國中輔導室</span>
                             </div>
                             <div class="fip-id-banner-right">
+                                <span class="fip-id-visited" id="fip-id-visited" hidden>★ 已拜訪</span>
                                 <span class="fip-id-no" id="fip-id-no">FUDAO-01</span>
                                 <button type="button" class="fip-id-close" id="fip-id-close" aria-label="關閉浮島居民身分證">✕</button>
                             </div>
@@ -32950,7 +33256,7 @@
                             <div class="fip-id-table">
                                 <div class="fip-id-row">
                                     <span class="fip-id-k">島名</span>
-                                    <span class="fip-id-v-name" id="fip-id-title"></span>
+                                    <span class="fip-id-v-name" id="fip-id-title" aria-live="polite"></span>
                                 </div>
                                 <div class="fip-id-row">
                                     <span class="fip-id-k">類別</span>
@@ -33011,6 +33317,26 @@
                 el.querySelector('#fip-id-go').addEventListener('click', () => {
                     executeTarget(PLAZA_ISLANDS[activeIdx]);
                 });
+
+                const cardEl = el.querySelector('.fip-id-card');
+                if (cardEl) {
+                    let touchStartX = 0;
+                    let touchStartY = 0;
+                    cardEl.addEventListener('touchstart', (e) => {
+                        if (!modalOpen || !e.touches || e.touches.length !== 1) return;
+                        touchStartX = e.touches[0].clientX;
+                        touchStartY = e.touches[0].clientY;
+                    }, { passive: true });
+                    cardEl.addEventListener('touchend', (e) => {
+                        if (!modalOpen || !e.changedTouches || !e.changedTouches.length) return;
+                        const dx = e.changedTouches[0].clientX - touchStartX;
+                        const dy = e.changedTouches[0].clientY - touchStartY;
+                        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                            foley('page');
+                            renderIdCard(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+                        }
+                    }, { passive: true });
+                }
 
                 document.addEventListener('keydown', (e) => {
                     if (!modalOpen) return;
@@ -33079,6 +33405,10 @@
                 banner.style.setProperty('--fip-accent-hi', c.pal.hi);
 
                 el.querySelector('#fip-id-no').textContent = 'FUDAO-' + c.no;
+                const visitedEl = el.querySelector('#fip-id-visited');
+                if (visitedEl) {
+                    visitedEl.hidden = !visitedIslands.has(String(c.no));
+                }
                 el.querySelector('#fip-id-title').textContent = c.name;
                 const tierEl = el.querySelector('#fip-id-tier');
                 tierEl.textContent = c.tier === 'hero' ? '★ 核心大浮島' : '✦ 功能小浮島';
@@ -33117,9 +33447,11 @@
 
             function openIdCard(idx, triggerEl) {
                 prevFocus = triggerEl || document.activeElement;
+                const safeIdx = (idx + PLAZA_ISLANDS.length) % PLAZA_ISLANDS.length;
+                markIslandVisited(PLAZA_ISLANDS[safeIdx].no);
                 const el = buildIdModal();
                 modalOpen = true;
-                renderIdCard(idx);
+                renderIdCard(safeIdx);
                 el.classList.add('is-open');
                 el.setAttribute('aria-hidden', 'false');
                 stopLoop();
@@ -33234,9 +33566,6 @@
                         <rect width="1200" height="620" fill="url(#fipNightWash)"/>
                         <path d="M-40,340 Q280,170 620,250 Q940,320 1240,120 L1240,250 Q920,420 590,345 Q270,275 -40,445 Z" fill="url(#fipNebulaGrad)"/>
 
-                        <circle cx="965" cy="122" r="158" fill="url(#fipMoonHalo)"/>
-                        <path d="M982,84 A40,40 0 1,0 998,154 A31,31 0 1,1 982,84 Z" fill="#FCE5A8"/>
-
                         <g fill="#FCE9BA">
                             <path class="fip-sky-nstar" d="M162,92 L164,98 L170,100 L164,102 L162,108 L160,102 L154,100 L160,98 Z" style="--ns-dur:3.8s;--ns-delay:-0.5s"/>
                             <path class="fip-sky-nstar" d="M412,124 L414,130 L420,132 L414,134 L412,140 L410,134 L404,132 L410,130 Z" style="--ns-dur:4.6s;--ns-delay:-1.7s"/>
@@ -33301,7 +33630,23 @@
                     `<span class="fip-sky-cloud" style="top:${c.top};width:${c.w}px;height:${c.h}px;--c-dur:${c.dur};--c-delay:${c.delay}"></span>`
                 ).join('') + starSpecs.map((s) =>
                     `<span class="fip-sky-star" style="left:${s.left};top:${s.top};--s-size:${s.size}px;--s-dur:${s.dur};--s-delay:${s.delay}"></span>`
-                ).join('');
+                ).join('') + `
+                    <div class="fip-night-moon" aria-hidden="true">
+                        <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="fipNightMoonAura" cx="0.5" cy="0.5" r="0.5">
+                                    <stop offset="0%" stop-color="#FFF2C6" stop-opacity="0.72"/>
+                                    <stop offset="48%" stop-color="#F2CE82" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#F2CE82" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="40" cy="40" r="38" fill="url(#fipNightMoonAura)"/>
+                            <path d="M46,16 A24,24 0 1,0 56,58 A18.5,18.5 0 1,1 46,16 Z" fill="#FCE7AE" stroke="#FFF4D2" stroke-width="1.2" stroke-linejoin="round"/>
+                            <circle cx="29" cy="34" r="2.2" fill="#E8C77B" opacity="0.45"/>
+                            <circle cx="34" cy="48" r="1.6" fill="#E8C77B" opacity="0.4"/>
+                            <path d="M58,22 L59.5,25.5 L63,27 L59.5,28.5 L58,32 L56.5,28.5 L53,27 L56.5,25.5 Z" fill="#FFF3C8" opacity="0.9"/>
+                        </svg>
+                    </div>`;
                 stage.appendChild(decor);
 
                 // 左上角迷你模式切換膠囊（切到經典首頁）
@@ -33347,13 +33692,12 @@
                 stage.appendChild(ctrlBar);
 
                 // 島際互動光弧層（位於浮島下方）
-                const arcsSvg = typeof document.createElementNS === 'function'
-                    ? document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-                    : document.createElement('svg');
+                const arcsSvg = createSvgEl('svg');
                 arcsSvg.setAttribute('class', 'fip-interact-arcs');
                 arcsSvg.setAttribute('aria-hidden', 'true');
                 stage.appendChild(arcsSvg);
                 interactArcsEl = arcsSvg;
+                interactArcPool = [];
 
                 // 17 座浮島層
                 const layer = document.createElement('div');
@@ -33421,9 +33765,78 @@
                 stage.appendChild(fxLayer);
                 fxLayerEl = fxLayer;
 
+                // 點擊天空空白處：產生雲圈漣漪並輕喚附近 1～2 座浮島漫步靠近
+                stage.addEventListener('click', (e) => {
+                    if (reducedMotion || modalOpen || mode !== 'plaza') return;
+                    const target = e.target;
+                    if (!target || typeof target.closest !== 'function') return;
+                    if (target.closest('.fip-island, .fip-ctrl-bar, .fip-mode-corner')) return;
+                    const rect = stage.getBoundingClientRect();
+                    if (!rect || rect.width < 120 || rect.height < 120) return;
+                    const clickX = e.clientX - rect.left;
+                    const clickY = e.clientY - rect.top;
+
+                    const ripple = document.createElement('span');
+                    ripple.className = 'fip-sky-ripple';
+                    ripple.setAttribute('aria-hidden', 'true');
+                    ripple.style.left = clickX.toFixed(1) + 'px';
+                    ripple.style.top = clickY.toFixed(1) + 'px';
+                    const removeRipple = () => {
+                        if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+                    };
+                    ripple.addEventListener('animationend', removeRipple, { once: true });
+                    setTimeout(removeRipple, 1100);
+                    stage.appendChild(ripple);
+                    foley('water');
+
+                    const callCount = 3;
+                    const { stageW, stageH, padX, padTop, padBot } = getResponsiveMetrics();
+                    const maxXBase = stageW - padX;
+                    const maxYBase = stageH - padBot;
+
+                    const nearby = nodes
+                        .filter((n) => n.mode !== 'interacting' && !n.hovered)
+                        .map((n) => ({
+                            node: n,
+                            dist: Math.hypot((n.x + n.w * 0.5) - clickX, (n.y + n.h * 0.5) - clickY)
+                        }))
+                        .sort((a, b) => a.dist - b.dist)
+                        .slice(0, callCount);
+
+                    nearby.forEach(({ node }, i) => {
+                        const angle = nearby.length === 1
+                            ? Math.random() * Math.PI * 2
+                            : ((i / nearby.length) * Math.PI * 2 - 0.55);
+                        const offsetR = nearby.length === 1 ? 16 : Math.max(38, node.halfW * 0.92);
+                        const rawTx = clickX + Math.cos(angle) * offsetR - node.w * 0.5;
+                        const rawTy = clickY + Math.sin(angle) * offsetR * 0.68 - node.h * 0.5;
+                        node.tx = Math.max(padX, Math.min(Math.max(padX, maxXBase - node.w), rawTx));
+                        node.ty = Math.max(padTop, Math.min(Math.max(padTop, maxYBase - node.h), rawTy));
+                        node.mode = 'rushing';
+                        node.rushTimeout = elapsed + 5.8;
+                        node.el.classList.remove('is-arrived');
+                        node.el.classList.add('is-rushing');
+                    });
+                });
+
                 mountEl.appendChild(stage);
                 stageEl = stage;
                 layerEl = layer;
+            }
+
+            function scheduleLayoutSync(resetPositions = false) {
+                if (resetPositions) layoutSyncNeedsReset = true;
+                if (layoutSyncRafId) return;
+                layoutSyncRafId = requestAnimationFrame(() => {
+                    layoutSyncRafId = 0;
+                    const shouldReset = layoutSyncNeedsReset;
+                    layoutSyncNeedsReset = false;
+                    if (mode === 'plaza' && !reducedMotion && homePageEl && homePageEl.classList.contains('active-page')) {
+                        fitStageToViewport();
+                        layoutSizes(shouldReset || lastStageW === 0);
+                    }
+                    syncLoop();
+                });
             }
 
             /* --- 模式切換 --- */
@@ -33491,10 +33904,7 @@
                         const w = stageEl.clientWidth;
                         const h = stageEl.clientHeight;
                         if (w >= 120 && h >= 120 && (lastStageW === 0 || Math.abs(w - lastStageW) > 60 || Math.abs(h - lastStageH) > 40)) {
-                            requestAnimationFrame(() => {
-                                fitStageToViewport();
-                                layoutSizes(lastStageW === 0);
-                            });
+                            scheduleLayoutSync(lastStageW === 0);
                         }
                     });
                     stageResizeObs.observe(stageEl);
@@ -33505,23 +33915,14 @@
                     clearTimeout(resizeTimer);
                     resizeTimer = setTimeout(() => {
                         if (mode === 'plaza') {
-                            fitStageToViewport();
-                            layoutSizes(false);
+                            scheduleLayoutSync(false);
                         }
                     }, 160);
                 });
 
                 // 監聽分頁可見度、歡迎大門關閉與首頁 active-page 狀態（零耗電並確保切回首頁寬度同步）
                 const resyncPlazaLayout = () => {
-                    if (mode === 'plaza' && !reducedMotion && homePageEl && homePageEl.classList.contains('active-page')) {
-                        requestAnimationFrame(() => {
-                            fitStageToViewport();
-                            layoutSizes(false);
-                            syncLoop();
-                        });
-                    } else {
-                        syncLoop();
-                    }
+                    scheduleLayoutSync(false);
                 };
                 document.addEventListener('visibilitychange', syncLoop);
                 window.addEventListener('hashchange', () => setTimeout(resyncPlazaLayout, 60));
